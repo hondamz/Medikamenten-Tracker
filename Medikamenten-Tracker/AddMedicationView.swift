@@ -7,6 +7,7 @@ struct AddMedicationView: View {
 
     @State private var showingAddSheet = false
     @State private var editingMedication: Medication?
+    @State private var refillMedication: Medication?
 
     var body: some View {
         NavigationStack {
@@ -31,9 +32,12 @@ struct AddMedicationView: View {
                             ForEach(medications) { medication in
                                 MedicationEditCard(medication: medication) {
                                     editingMedication = medication
+                                } onRefill: {
+                                    refillMedication = medication
                                 } onDelete: {
                                     modelContext.delete(medication)
                                     WidgetDataExporter.export(from: modelContext)
+                                    NotificationManager.shared.rescheduleAll(from: modelContext)
                                 }
                             }
                         }
@@ -65,6 +69,7 @@ struct AddMedicationView: View {
                     )
                     modelContext.insert(med)
                     WidgetDataExporter.export(from: modelContext)
+                    NotificationManager.shared.rescheduleAll(from: modelContext)
                 }
             }
             .sheet(item: $editingMedication) { medication in
@@ -76,6 +81,25 @@ struct AddMedicationView: View {
                     medication.isOnDemand = isOnDemand
                     medication.intakeTimes = intakeTimes
                     WidgetDataExporter.export(from: modelContext)
+                    NotificationManager.shared.rescheduleAll(from: modelContext)
+                }
+            }
+            .alert("Nachschub hinzufügen?", isPresented: Binding(
+                get: { refillMedication != nil },
+                set: { if !$0 { refillMedication = nil } }
+            )) {
+                Button("Abbrechen", role: .cancel) { refillMedication = nil }
+                Button("Hinzufügen") {
+                    if let med = refillMedication {
+                        med.bonusTablets += med.packageSize
+                        WidgetDataExporter.export(from: modelContext)
+                        NotificationManager.shared.rescheduleAll(from: modelContext)
+                    }
+                    refillMedication = nil
+                }
+            } message: {
+                if let med = refillMedication {
+                    Text("Neue Packung mit \(med.packageSize) Tabletten zu \(med.name) hinzufügen?")
                 }
             }
         }
@@ -85,6 +109,7 @@ struct AddMedicationView: View {
 struct MedicationEditCard: View {
     let medication: Medication
     let onEdit: () -> Void
+    let onRefill: () -> Void
     let onDelete: () -> Void
 
     @State private var showDeleteConfirmation = false
@@ -97,7 +122,10 @@ struct MedicationEditCard: View {
                     .foregroundColor(AppTheme.textPrimary)
 
                 HStack(spacing: 16) {
-                    Label("\(medication.packageSize) Stk.", systemImage: "pills")
+                    Label(medication.bonusTablets > 0
+                        ? "\(medication.totalSupply) Stk. (\(medication.packageSize)+\(medication.bonusTablets))"
+                        : "\(medication.packageSize) Stk.",
+                        systemImage: "pills")
                         .font(.caption)
                         .foregroundColor(AppTheme.textSecondary)
 
@@ -109,13 +137,18 @@ struct MedicationEditCard: View {
                     .foregroundColor(medication.isOnDemand ? AppTheme.warning : AppTheme.textSecondary)
                 }
 
-                // Einnahmezeiten anzeigen
                 if medication.intakeTimeRawValue > 0 {
                     IntakeTimeBadges(intakeTimes: medication.intakeTimes)
                 }
             }
 
             Spacer()
+
+            Button(action: onRefill) {
+                Image(systemName: "plus.square.fill.on.square.fill")
+                    .font(.title3)
+                    .foregroundColor(AppTheme.success)
+            }
 
             Button(action: onEdit) {
                 Image(systemName: "pencil.circle.fill")

@@ -47,14 +47,14 @@ struct IntakeTime: OptionSet, Codable, Hashable {
 
 @Model
 final class Medication {
-    var name: String
-    var packageSize: Int
-    var receivedDate: Date
-    /// Menge pro Einnahme (wenn Einnahmezeiten gesetzt) oder pro Tag (wenn keine Einnahmezeiten)
-    var dailyDosage: Double
-    var isOnDemand: Bool
-    var manualConsumption: Int
-    var intakeTimeRawValue: Int
+    var name: String = ""
+    var packageSize: Int = 0
+    var receivedDate: Date = Date()
+    var dailyDosage: Double = 1.0
+    var isOnDemand: Bool = false
+    var manualConsumption: Int = 0
+    var intakeTimeRawValue: Int = 0
+    var bonusTablets: Int = 0
 
     /// Einnahmezeiten als OptionSet
     var intakeTimes: IntakeTime {
@@ -127,9 +127,12 @@ final class Medication {
         return Double(daysSinceReceived) * dailyConsumption + Double(manualConsumption)
     }
 
-    /// Noch vorhandene Tabletten
+    var totalSupply: Int {
+        packageSize + bonusTablets
+    }
+
     var remainingTablets: Double {
-        max(0, Double(packageSize) - consumedTablets)
+        max(0, Double(totalSupply) - consumedTablets)
     }
 
     /// Anzahl verbleibender Tage

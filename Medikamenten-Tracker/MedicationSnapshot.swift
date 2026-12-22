@@ -28,6 +28,7 @@ struct MedicationSnapshot: Codable, Identifiable, Hashable {
     let isOnDemand: Bool
     let manualConsumption: Int
     let intakeTimeRawValue: Int
+    let bonusTablets: Int
 
     var intakesPerDay: Int {
         let count = (0..<4).reduce(0) { $0 + ((intakeTimeRawValue >> $1) & 1) }
@@ -47,8 +48,12 @@ struct MedicationSnapshot: Codable, Identifiable, Hashable {
         return Double(daysSinceReceived(at: referenceDate)) * dailyConsumption + Double(manualConsumption)
     }
 
+    var totalSupply: Int {
+        packageSize + bonusTablets
+    }
+
     func remainingTablets(at referenceDate: Date) -> Double {
-        max(0, Double(packageSize) - consumedTablets(at: referenceDate))
+        max(0, Double(totalSupply) - consumedTablets(at: referenceDate))
     }
 
     func remainingDays(from referenceDate: Date) -> Int {

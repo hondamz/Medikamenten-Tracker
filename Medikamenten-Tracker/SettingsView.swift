@@ -14,8 +14,15 @@ struct SettingsView: View {
     @State private var backupDocument: BackupDocument?
     @State private var refreshID = UUID()
     @State private var showPathPicker = false
+    @State private var showShareSheet = false
+    @State private var shareBackupURL: URL?
 
     @AppStorage("defaultReportPath") private var defaultReportPath: String = ""
+    @AppStorage("notificationsEnabled") private var notificationsEnabled: Bool = false
+    @AppStorage("notificationThreshold7") private var threshold7: Bool = true
+    @AppStorage("notificationThreshold3") private var threshold3: Bool = true
+    @AppStorage("notificationThreshold1") private var threshold1: Bool = true
+    @AppStorage("notificationThreshold0") private var threshold0: Bool = true
 
     var body: some View {
         NavigationStack {
@@ -70,6 +77,71 @@ struct SettingsView: View {
                             .background(AppTheme.cardBackground)
                             .clipShape(RoundedRectangle(cornerRadius: 14))
                         }
+
+                        // Erinnerungen
+                        VStack(alignment: .leading, spacing: 12) {
+                            HStack(spacing: 10) {
+                                Image(systemName: "bell.fill")
+                                    .foregroundColor(AppTheme.accent)
+                                Text("Erinnerungen")
+                                    .font(.headline)
+                                    .foregroundColor(AppTheme.textPrimary)
+                            }
+
+                            Text("Erhalte eine Benachrichtigung, wenn ein Medikament bald aufgebraucht ist.")
+                                .font(.caption)
+                                .foregroundColor(AppTheme.textSecondary)
+
+                            Toggle("Erinnerungen aktivieren", isOn: $notificationsEnabled)
+                                .tint(AppTheme.accent)
+                                .foregroundColor(AppTheme.textPrimary)
+                                .onChange(of: notificationsEnabled) { _, enabled in
+                                    if enabled {
+                                        Task {
+                                            let granted = await NotificationManager.shared.requestPermission()
+                                            if !granted {
+                                                notificationsEnabled = false
+                                            } else {
+                                                NotificationManager.shared.rescheduleAll(from: modelContext)
+                                            }
+                                        }
+                                    } else {
+                                        NotificationManager.shared.cancelAll()
+                                    }
+                                }
+
+                            if notificationsEnabled {
+                                VStack(alignment: .leading, spacing: 8) {
+                                    Text("Erinnerung senden vor Aufbrauch:")
+                                        .font(.caption)
+                                        .foregroundColor(AppTheme.textSecondary)
+
+                                    Toggle("7 Tage vorher", isOn: $threshold7)
+                                        .tint(AppTheme.accent)
+                                        .font(.subheadline)
+                                        .foregroundColor(AppTheme.textPrimary)
+                                    Toggle("3 Tage vorher", isOn: $threshold3)
+                                        .tint(AppTheme.accent)
+                                        .font(.subheadline)
+                                        .foregroundColor(AppTheme.textPrimary)
+                                    Toggle("1 Tag vorher", isOn: $threshold1)
+                                        .tint(AppTheme.accent)
+                                        .font(.subheadline)
+                                        .foregroundColor(AppTheme.textPrimary)
+                                    Toggle("Am Tag des Aufbrauchs", isOn: $threshold0)
+                                        .tint(AppTheme.accent)
+                                        .font(.subheadline)
+                                        .foregroundColor(AppTheme.textPrimary)
+                                }
+                                .onChange(of: threshold7) { _, _ in NotificationManager.shared.rescheduleAll(from: modelContext) }
+                                .onChange(of: threshold3) { _, _ in NotificationManager.shared.rescheduleAll(from: modelContext) }
+                                .onChange(of: threshold1) { _, _ in NotificationManager.shared.rescheduleAll(from: modelContext) }
+                                .onChange(of: threshold0) { _, _ in NotificationManager.shared.rescheduleAll(from: modelContext) }
+                            }
+                        }
+                        .padding()
+                        .background(AppTheme.cardBackground)
+                        .clipShape(RoundedRectangle(cornerRadius: 14))
 
                         // Bedarfsmedikamente - manuelle Einnahme
                         let onDemandMeds = medications.filter { $0.isOnDemand }
@@ -195,6 +267,27 @@ struct SettingsView: View {
                                 .background(AppTheme.background)
                                 .clipShape(RoundedRectangle(cornerRadius: 10))
                             }
+
+                            // Versenden Button
+                            Button {
+                                shareBackup()
+                            } label: {
+                                HStack {
+                                    Image(systemName: "paperplane.fill")
+                                        .foregroundColor(AppTheme.accentLight)
+                                    Text("Backup versenden")
+                                        .foregroundColor(AppTheme.textPrimary)
+                                    Spacer()
+                                    Text("E-Mail, WhatsApp, …")
+                                        .font(.caption)
+                                        .foregroundColor(AppTheme.textSecondary)
+                                }
+                                .padding()
+                                .background(AppTheme.background)
+                                .clipShape(RoundedRectangle(cornerRadius: 10))
+                            }
+                            .disabled(medications.isEmpty)
+                            .opacity(medications.isEmpty ? 0.5 : 1)
                         }
                         .padding()
                         .background(AppTheme.cardBackground)
@@ -235,16 +328,16 @@ struct SettingsView: View {
                         .background(AppTheme.cardBackground)
                         .clipShape(RoundedRectangle(cornerRadius: 14))
 
-                        // Lokale Speicherung Info
+                        // iCloud Sync Info
                         VStack(alignment: .leading, spacing: 8) {
                             HStack(spacing: 10) {
-                                Image(systemName: "internaldrive.fill")
+                                Image(systemName: "icloud.fill")
                                     .foregroundColor(AppTheme.accent)
-                                Text("Lokale Speicherung")
+                                Text("iCloud Synchronisierung")
                                     .font(.headline)
                                     .foregroundColor(AppTheme.textPrimary)
                             }
-                            Text("Deine Medikamente werden lokal auf diesem Gerät gespeichert. Erstelle regelmäßig ein Backup, um Datenverlust zu vermeiden.")
+                            Text("Deine Medikamente werden automatisch über iCloud zwischen deinen Geräten synchronisiert. Ein manuelles Backup ist weiterhin empfehlenswert.")
                                 .font(.caption)
                                 .foregroundColor(AppTheme.textSecondary)
                         }
@@ -309,6 +402,11 @@ struct SettingsView: View {
             } message: {
                 Text(importResultMessage)
             }
+            .sheet(isPresented: $showShareSheet) {
+                if let url = shareBackupURL {
+                    ShareSheet(activityItems: [url])
+                }
+            }
         }
     }
 
@@ -352,10 +450,28 @@ struct SettingsView: View {
         }
     }
 
+    private func shareBackup() {
+        guard let data = BackupManager.createBackup(from: Array(medications)) else { return }
+        let tempDir = FileManager.default.temporaryDirectory
+        let dateFormatter = DateFormatter()
+        dateFormatter.dateFormat = "yyyy-MM-dd"
+        let filename = "MedikamentenTracker-Backup-\(dateFormatter.string(from: Date())).json"
+        let fileURL = tempDir.appendingPathComponent(filename)
+        do {
+            try data.write(to: fileURL)
+            shareBackupURL = fileURL
+            showShareSheet = true
+        } catch {
+            importResultMessage = "Fehler beim Erstellen der Backup-Datei: \(error.localizedDescription)"
+            showImportAlert = true
+        }
+    }
+
     private func deleteAllMedications() {
         for medication in medications {
             modelContext.delete(medication)
         }
+        NotificationManager.shared.cancelAll()
     }
 }
 
@@ -426,6 +542,16 @@ struct InfoRow: View {
                 .foregroundColor(AppTheme.textPrimary)
         }
     }
+}
+
+struct ShareSheet: UIViewControllerRepresentable {
+    let activityItems: [Any]
+
+    func makeUIViewController(context: Context) -> UIActivityViewController {
+        UIActivityViewController(activityItems: activityItems, applicationActivities: nil)
+    }
+
+    func updateUIViewController(_ uiViewController: UIActivityViewController, context: Context) {}
 }
 
 #Preview {

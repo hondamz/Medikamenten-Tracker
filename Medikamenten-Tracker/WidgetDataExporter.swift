@@ -23,7 +23,8 @@ enum WidgetDataExporter {
                 dailyDosage: med.dailyDosage,
                 isOnDemand: med.isOnDemand,
                 manualConsumption: med.manualConsumption,
-                intakeTimeRawValue: med.intakeTimeRawValue
+                intakeTimeRawValue: med.intakeTimeRawValue,
+                bonusTablets: med.bonusTablets
             )
         }
 

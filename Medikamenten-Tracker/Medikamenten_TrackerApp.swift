@@ -1,5 +1,7 @@
 import SwiftUI
 import SwiftData
+import UserNotifications
+import CoreData
 
 @main
 struct Medikamenten_TrackerApp: App {
@@ -11,13 +13,13 @@ struct Medikamenten_TrackerApp: App {
         ])
         let modelConfiguration = ModelConfiguration(
             schema: schema,
-            isStoredInMemoryOnly: false
+            isStoredInMemoryOnly: false,
+            cloudKitDatabase: .automatic
         )
 
         do {
             return try ModelContainer(for: schema, configurations: [modelConfiguration])
         } catch {
-            // Schema hat sich geändert: alte Datenbank löschen und neu erstellen
             let urls = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)
             if let appSupportDir = urls.first {
                 let storeFiles = ["default.store", "default.store-shm", "default.store-wal"]
@@ -27,7 +29,6 @@ struct Medikamenten_TrackerApp: App {
                 }
             }
 
-            // Erneut versuchen mit sauberer Datenbank
             do {
                 return try ModelContainer(for: schema, configurations: [modelConfiguration])
             } catch {
@@ -41,6 +42,16 @@ struct Medikamenten_TrackerApp: App {
             ContentView()
                 .task {
                     WidgetDataExporter.export(from: sharedModelContainer.mainContext)
+                    if UserDefaults.standard.bool(forKey: "notificationsEnabled") {
+                        _ = await NotificationManager.shared.requestPermission()
+                        NotificationManager.shared.rescheduleAll(from: sharedModelContainer.mainContext)
+                    }
+                }
+                .onReceive(NotificationCenter.default.publisher(for: .NSPersistentStoreRemoteChange)) { _ in
+                    Task { @MainActor in
+                        WidgetDataExporter.export(from: sharedModelContainer.mainContext)
+                        NotificationManager.shared.rescheduleAll(from: sharedModelContainer.mainContext)
+                    }
                 }
         }
         .modelContainer(sharedModelContainer)
@@ -48,6 +59,7 @@ struct Medikamenten_TrackerApp: App {
             if newPhase == .background || newPhase == .inactive {
                 Task { @MainActor in
                     WidgetDataExporter.export(from: sharedModelContainer.mainContext)
+                    NotificationManager.shared.rescheduleAll(from: sharedModelContainer.mainContext)
                 }
             }
         }

@@ -13,6 +13,7 @@ struct MedicationBackup: Codable {
     let isOnDemand: Bool
     let manualConsumption: Int
     let intakeTimeRawValue: Int
+    let bonusTablets: Int?
 }
 
 struct AppBackup: Codable {
@@ -35,12 +36,13 @@ enum BackupManager {
                 dailyDosage: med.dailyDosage,
                 isOnDemand: med.isOnDemand,
                 manualConsumption: med.manualConsumption,
-                intakeTimeRawValue: med.intakeTimeRawValue
+                intakeTimeRawValue: med.intakeTimeRawValue,
+                bonusTablets: med.bonusTablets
             )
         }
 
         let backup = AppBackup(
-            version: 2,
+            version: 3,
             exportDate: Date(),
             medications: backupMeds
         )
@@ -70,11 +72,13 @@ enum BackupManager {
                 manualConsumption: backupMed.manualConsumption,
                 intakeTimes: IntakeTime(rawValue: backupMed.intakeTimeRawValue)
             )
+            medication.bonusTablets = backupMed.bonusTablets ?? 0
             context.insert(medication)
             importedCount += 1
         }
 
         WidgetDataExporter.export(from: context)
+        NotificationManager.shared.rescheduleAll(from: context)
 
         return importedCount
     }

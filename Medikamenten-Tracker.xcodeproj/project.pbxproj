@@ -10,6 +10,7 @@
 		7888F1142FDAABA400E2D450 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7888F1132FDAABA400E2D450 /* WidgetKit.framework */; };
 		7888F1162FDAABA400E2D450 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7888F1152FDAABA400E2D450 /* SwiftUI.framework */; };
 		7888F1232FDAABA600E2D450 /* MedikamentenWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 7888F1112FDAABA400E2D450 /* MedikamentenWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		E144CF5930DAAF8A005EF2B7 /* MediTrackerWatch Watch App.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = E144CF4F30DAAF88005EF2B7 /* MediTrackerWatch Watch App.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -34,6 +35,13 @@
 			remoteGlobalIDString = 7888F1102FDAABA400E2D450;
 			remoteInfo = MedikamentenWidgetExtension;
 		};
+		E144CF5730DAAF8A005EF2B7 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 788419002F7EA1720083484A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E144CF4E30DAAF88005EF2B7;
+			remoteInfo = "MediTrackerWatch Watch App";
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -48,6 +56,17 @@
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		E144CF5A30DAAF8A005EF2B7 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				E144CF5930DAAF8A005EF2B7 /* MediTrackerWatch Watch App.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
@@ -57,6 +76,7 @@
 		7888F1112FDAABA400E2D450 /* MedikamentenWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MedikamentenWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		7888F1132FDAABA400E2D450 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		7888F1152FDAABA400E2D450 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		E144CF4F30DAAF88005EF2B7 /* MediTrackerWatch Watch App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "MediTrackerWatch Watch App.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -66,6 +86,13 @@
 				Info.plist,
 			);
 			target = 7888F1102FDAABA400E2D450 /* MedikamentenWidgetExtension */;
+		};
+		E144CF6730DAB0D8005EF2B7 /* Exceptions for "Medikamenten-Tracker" folder in "MediTrackerWatch Watch App" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Medication.swift,
+			);
+			target = E144CF4E30DAAF88005EF2B7 /* MediTrackerWatch Watch App */;
 		};
 		E1C9214E303084200080017F /* Exceptions for "Medikamenten-Tracker" folder in "Medikamenten-TrackerTests" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
@@ -97,6 +124,7 @@
 				E1C9214E303084200080017F /* Exceptions for "Medikamenten-Tracker" folder in "Medikamenten-TrackerTests" target */,
 				E1C9214F303084200080017F /* Exceptions for "Medikamenten-Tracker" folder in "Medikamenten-TrackerUITests" target */,
 				E1C92150303084200080017F /* Exceptions for "Medikamenten-Tracker" folder in "MedikamentenWidgetExtension" target */,
+				E144CF6730DAB0D8005EF2B7 /* Exceptions for "Medikamenten-Tracker" folder in "MediTrackerWatch Watch App" target */,
 			);
 			path = "Medikamenten-Tracker";
 			sourceTree = "<group>";
@@ -117,6 +145,11 @@
 				7888F1242FDAABA600E2D450 /* Exceptions for "MedikamentenWidget" folder in "MedikamentenWidgetExtension" target */,
 			);
 			path = MedikamentenWidget;
+			sourceTree = "<group>";
+		};
+		E144CF5030DAAF88005EF2B7 /* MediTrackerWatch Watch App */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "MediTrackerWatch Watch App";
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -152,6 +185,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		E144CF4C30DAAF88005EF2B7 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -162,6 +202,7 @@
 				7884191A2F7EA1730083484A /* Medikamenten-TrackerTests */,
 				788419242F7EA1730083484A /* Medikamenten-TrackerUITests */,
 				7888F1172FDAABA400E2D450 /* MedikamentenWidget */,
+				E144CF5030DAAF88005EF2B7 /* MediTrackerWatch Watch App */,
 				7888F1122FDAABA400E2D450 /* Frameworks */,
 				788419092F7EA1720083484A /* Products */,
 			);
@@ -174,6 +215,7 @@
 				788419172F7EA1730083484A /* Medikamenten-TrackerTests.xctest */,
 				788419212F7EA1730083484A /* Medikamenten-TrackerUITests.xctest */,
 				7888F1112FDAABA400E2D450 /* MedikamentenWidgetExtension.appex */,
+				E144CF4F30DAAF88005EF2B7 /* MediTrackerWatch Watch App.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -198,11 +240,13 @@
 				788419052F7EA1720083484A /* Frameworks */,
 				788419062F7EA1720083484A /* Resources */,
 				7888F1282FDAABA600E2D450 /* Embed Foundation Extensions */,
+				E144CF5A30DAAF8A005EF2B7 /* Embed Watch Content */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 				7888F1222FDAABA600E2D450 /* PBXTargetDependency */,
+				E144CF5830DAAF8A005EF2B7 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				7884190A2F7EA1720083484A /* Medikamenten-Tracker */,
@@ -282,6 +326,28 @@
 			productReference = 7888F1112FDAABA400E2D450 /* MedikamentenWidgetExtension.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
+		E144CF4E30DAAF88005EF2B7 /* MediTrackerWatch Watch App */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E144CF5D30DAAF8A005EF2B7 /* Build configuration list for PBXNativeTarget "MediTrackerWatch Watch App" */;
+			buildPhases = (
+				E144CF4B30DAAF88005EF2B7 /* Sources */,
+				E144CF4C30DAAF88005EF2B7 /* Frameworks */,
+				E144CF4D30DAAF88005EF2B7 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				E144CF5030DAAF88005EF2B7 /* MediTrackerWatch Watch App */,
+			);
+			name = "MediTrackerWatch Watch App";
+			packageProductDependencies = (
+			);
+			productName = "MediTrackerWatch Watch App";
+			productReference = E144CF4F30DAAF88005EF2B7 /* MediTrackerWatch Watch App.app */;
+			productType = "com.apple.product-type.application";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -289,7 +355,7 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 2650;
+				LastSwiftUpdateCheck = 2730;
 				LastUpgradeCheck = 2660;
 				TargetAttributes = {
 					788419072F7EA1720083484A = {
@@ -305,6 +371,9 @@
 					};
 					7888F1102FDAABA400E2D450 = {
 						CreatedOnToolsVersion = 26.5;
+					};
+					E144CF4E30DAAF88005EF2B7 = {
+						CreatedOnToolsVersion = 27.3;
 					};
 				};
 			};
@@ -326,6 +395,7 @@
 				788419162F7EA1730083484A /* Medikamenten-TrackerTests */,
 				788419202F7EA1730083484A /* Medikamenten-TrackerUITests */,
 				7888F1102FDAABA400E2D450 /* MedikamentenWidgetExtension */,
+				E144CF4E30DAAF88005EF2B7 /* MediTrackerWatch Watch App */,
 			);
 		};
 /* End PBXProject section */
@@ -353,6 +423,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		7888F10F2FDAABA400E2D450 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E144CF4D30DAAF88005EF2B7 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -390,6 +467,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		E144CF4B30DAAF88005EF2B7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -407,6 +491,11 @@
 			isa = PBXTargetDependency;
 			target = 7888F1102FDAABA400E2D450 /* MedikamentenWidgetExtension */;
 			targetProxy = 7888F1212FDAABA600E2D450 /* PBXContainerItemProxy */;
+		};
+		E144CF5830DAAF8A005EF2B7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E144CF4E30DAAF88005EF2B7 /* MediTrackerWatch Watch App */;
+			targetProxy = E144CF5730DAAF8A005EF2B7 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -795,6 +884,75 @@
 			};
 			name = Release;
 		};
+		E144CF5B30DAAF8A005EF2B7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "MediTrackerWatch Watch App/MediTrackerWatch Watch App.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = ABP5WFSYBU;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = MediTrackerWatch;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = "al.Medikamenten-Tracker";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "al.Medikamenten-Tracker.watchkitapp";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Debug;
+		};
+		E144CF5C30DAAF8A005EF2B7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "MediTrackerWatch Watch App/MediTrackerWatch Watch App.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = ABP5WFSYBU;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = MediTrackerWatch;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = "al.Medikamenten-Tracker";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "al.Medikamenten-Tracker.watchkitapp";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				VALIDATE_PRODUCT = YES;
+				WATCHOS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -839,6 +997,15 @@
 			buildConfigurations = (
 				7888F1262FDAABA600E2D450 /* Debug */,
 				7888F1272FDAABA600E2D450 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E144CF5D30DAAF8A005EF2B7 /* Build configuration list for PBXNativeTarget "MediTrackerWatch Watch App" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E144CF5B30DAAF8A005EF2B7 /* Debug */,
+				E144CF5C30DAAF8A005EF2B7 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

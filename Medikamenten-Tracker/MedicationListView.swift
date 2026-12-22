@@ -125,8 +125,8 @@ struct MedicationStatusCard: View {
     }
 
     private var progressFraction: CGFloat {
-        guard medication.packageSize > 0 else { return 0 }
-        return CGFloat(medication.remainingTablets / Double(medication.packageSize))
+        guard medication.totalSupply > 0 else { return 0 }
+        return CGFloat(medication.remainingTablets / Double(medication.totalSupply))
     }
 
     private var progressColor: Color {

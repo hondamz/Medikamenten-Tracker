@@ -51,7 +51,11 @@ enum ReportExporter {
                 lines.append("  Einnahmezeit:     \(med.intakeTimes.displayText)")
             }
 
-            lines.append("  Packungsgröße:    \(med.packageSize) Tabletten")
+            if med.bonusTablets > 0 {
+                lines.append("  Gesamtvorrat:     \(med.totalSupply) Tabletten (\(med.packageSize) + \(med.bonusTablets) Nachschub)")
+            } else {
+                lines.append("  Packungsgröße:    \(med.packageSize) Tabletten")
+            }
             lines.append("  Erhalten am:      \(dateFormatter.string(from: med.receivedDate))")
             lines.append("  Noch verfügbar:   \(Int(med.remainingTablets)) Tabletten")
 
