@@ -77,6 +77,7 @@
 		7888F1132FDAABA400E2D450 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		7888F1152FDAABA400E2D450 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 		E144CF4F30DAAF88005EF2B7 /* MediTrackerWatch Watch App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "MediTrackerWatch Watch App.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		E144CFAE30DAC456005EF2B7 /* MediTrackerTV.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MediTrackerTV.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -93,6 +94,13 @@
 				Medication.swift,
 			);
 			target = E144CF4E30DAAF88005EF2B7 /* MediTrackerWatch Watch App */;
+		};
+		E144CFBF30DAC518005EF2B7 /* Exceptions for "Medikamenten-Tracker" folder in "MediTrackerTV" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Medication.swift,
+			);
+			target = E144CFAD30DAC456005EF2B7 /* MediTrackerTV */;
 		};
 		E1C9214E303084200080017F /* Exceptions for "Medikamenten-Tracker" folder in "Medikamenten-TrackerTests" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
@@ -125,6 +133,7 @@
 				E1C9214F303084200080017F /* Exceptions for "Medikamenten-Tracker" folder in "Medikamenten-TrackerUITests" target */,
 				E1C92150303084200080017F /* Exceptions for "Medikamenten-Tracker" folder in "MedikamentenWidgetExtension" target */,
 				E144CF6730DAB0D8005EF2B7 /* Exceptions for "Medikamenten-Tracker" folder in "MediTrackerWatch Watch App" target */,
+				E144CFBF30DAC518005EF2B7 /* Exceptions for "Medikamenten-Tracker" folder in "MediTrackerTV" target */,
 			);
 			path = "Medikamenten-Tracker";
 			sourceTree = "<group>";
@@ -150,6 +159,11 @@
 		E144CF5030DAAF88005EF2B7 /* MediTrackerWatch Watch App */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = "MediTrackerWatch Watch App";
+			sourceTree = "<group>";
+		};
+		E144CFAF30DAC456005EF2B7 /* MediTrackerTV */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = MediTrackerTV;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -192,6 +206,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		E144CFAB30DAC456005EF2B7 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -203,6 +224,7 @@
 				788419242F7EA1730083484A /* Medikamenten-TrackerUITests */,
 				7888F1172FDAABA400E2D450 /* MedikamentenWidget */,
 				E144CF5030DAAF88005EF2B7 /* MediTrackerWatch Watch App */,
+				E144CFAF30DAC456005EF2B7 /* MediTrackerTV */,
 				7888F1122FDAABA400E2D450 /* Frameworks */,
 				788419092F7EA1720083484A /* Products */,
 			);
@@ -216,6 +238,7 @@
 				788419212F7EA1730083484A /* Medikamenten-TrackerUITests.xctest */,
 				7888F1112FDAABA400E2D450 /* MedikamentenWidgetExtension.appex */,
 				E144CF4F30DAAF88005EF2B7 /* MediTrackerWatch Watch App.app */,
+				E144CFAE30DAC456005EF2B7 /* MediTrackerTV.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -348,6 +371,28 @@
 			productReference = E144CF4F30DAAF88005EF2B7 /* MediTrackerWatch Watch App.app */;
 			productType = "com.apple.product-type.application";
 		};
+		E144CFAD30DAC456005EF2B7 /* MediTrackerTV */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E144CFB830DAC457005EF2B7 /* Build configuration list for PBXNativeTarget "MediTrackerTV" */;
+			buildPhases = (
+				E144CFAA30DAC456005EF2B7 /* Sources */,
+				E144CFAB30DAC456005EF2B7 /* Frameworks */,
+				E144CFAC30DAC456005EF2B7 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				E144CFAF30DAC456005EF2B7 /* MediTrackerTV */,
+			);
+			name = MediTrackerTV;
+			packageProductDependencies = (
+			);
+			productName = MediTrackerTV;
+			productReference = E144CFAE30DAC456005EF2B7 /* MediTrackerTV.app */;
+			productType = "com.apple.product-type.application";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -375,6 +420,9 @@
 					E144CF4E30DAAF88005EF2B7 = {
 						CreatedOnToolsVersion = 27.3;
 					};
+					E144CFAD30DAC456005EF2B7 = {
+						CreatedOnToolsVersion = 27.3;
+					};
 				};
 			};
 			buildConfigurationList = 788419032F7EA1720083484A /* Build configuration list for PBXProject "Medikamenten-Tracker" */;
@@ -396,6 +444,7 @@
 				788419202F7EA1730083484A /* Medikamenten-TrackerUITests */,
 				7888F1102FDAABA400E2D450 /* MedikamentenWidgetExtension */,
 				E144CF4E30DAAF88005EF2B7 /* MediTrackerWatch Watch App */,
+				E144CFAD30DAC456005EF2B7 /* MediTrackerTV */,
 			);
 		};
 /* End PBXProject section */
@@ -436,6 +485,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		E144CFAC30DAC456005EF2B7 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -468,6 +524,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		E144CF4B30DAAF88005EF2B7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E144CFAA30DAC456005EF2B7 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -953,6 +1016,71 @@
 			};
 			name = Release;
 		};
+		E144CFB630DAC457005EF2B7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "App Icon & Top Shelf Image";
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = MediTrackerTV/MediTrackerTV.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = ABP5WFSYBU;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Automatic;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = al.MediTrackerTV;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = appletvos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 3;
+				TVOS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Debug;
+		};
+		E144CFB730DAC457005EF2B7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "App Icon & Top Shelf Image";
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = MediTrackerTV/MediTrackerTV.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = ABP5WFSYBU;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Automatic;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = al.MediTrackerTV;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = appletvos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 3;
+				TVOS_DEPLOYMENT_TARGET = 26.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -1006,6 +1134,15 @@
 			buildConfigurations = (
 				E144CF5B30DAAF8A005EF2B7 /* Debug */,
 				E144CF5C30DAAF8A005EF2B7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E144CFB830DAC457005EF2B7 /* Build configuration list for PBXNativeTarget "MediTrackerTV" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E144CFB630DAC457005EF2B7 /* Debug */,
+				E144CFB730DAC457005EF2B7 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
