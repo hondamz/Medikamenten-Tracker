@@ -56,9 +56,9 @@ struct Medikamenten_TrackerApp: App {
         }
         .modelContainer(sharedModelContainer)
         .onChange(of: scenePhase) { _, newPhase in
-            if newPhase == .background || newPhase == .inactive {
-                Task { @MainActor in
-                    WidgetDataExporter.export(from: sharedModelContainer.mainContext)
+            Task { @MainActor in
+                WidgetDataExporter.export(from: sharedModelContainer.mainContext)
+                if newPhase == .background || newPhase == .inactive {
                     NotificationManager.shared.rescheduleAll(from: sharedModelContainer.mainContext)
                 }
             }

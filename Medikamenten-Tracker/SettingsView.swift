@@ -14,8 +14,6 @@ struct SettingsView: View {
     @State private var backupDocument: BackupDocument?
     @State private var refreshID = UUID()
     @State private var showPathPicker = false
-    @State private var showShareSheet = false
-    @State private var shareBackupURL: URL?
 
     @AppStorage("defaultReportPath") private var defaultReportPath: String = ""
     @AppStorage("notificationsEnabled") private var notificationsEnabled: Bool = false
@@ -269,25 +267,7 @@ struct SettingsView: View {
                             }
 
                             // Versenden Button
-                            Button {
-                                shareBackup()
-                            } label: {
-                                HStack {
-                                    Image(systemName: "paperplane.fill")
-                                        .foregroundColor(AppTheme.accentLight)
-                                    Text("Backup versenden")
-                                        .foregroundColor(AppTheme.textPrimary)
-                                    Spacer()
-                                    Text("E-Mail, WhatsApp, …")
-                                        .font(.caption)
-                                        .foregroundColor(AppTheme.textSecondary)
-                                }
-                                .padding()
-                                .background(AppTheme.background)
-                                .clipShape(RoundedRectangle(cornerRadius: 10))
-                            }
-                            .disabled(medications.isEmpty)
-                            .opacity(medications.isEmpty ? 0.5 : 1)
+                            BackupShareButton(medications: Array(medications))
                         }
                         .padding()
                         .background(AppTheme.cardBackground)
@@ -402,11 +382,6 @@ struct SettingsView: View {
             } message: {
                 Text(importResultMessage)
             }
-            .sheet(isPresented: $showShareSheet) {
-                if let url = shareBackupURL {
-                    ShareSheet(activityItems: [url])
-                }
-            }
         }
     }
 
@@ -450,22 +425,6 @@ struct SettingsView: View {
         }
     }
 
-    private func shareBackup() {
-        guard let data = BackupManager.createBackup(from: Array(medications)) else { return }
-        let tempDir = FileManager.default.temporaryDirectory
-        let dateFormatter = DateFormatter()
-        dateFormatter.dateFormat = "yyyy-MM-dd"
-        let filename = "MedikamentenTracker-Backup-\(dateFormatter.string(from: Date())).json"
-        let fileURL = tempDir.appendingPathComponent(filename)
-        do {
-            try data.write(to: fileURL)
-            shareBackupURL = fileURL
-            showShareSheet = true
-        } catch {
-            importResultMessage = "Fehler beim Erstellen der Backup-Datei: \(error.localizedDescription)"
-            showImportAlert = true
-        }
-    }
 
     private func deleteAllMedications() {
         for medication in medications {
@@ -544,14 +503,40 @@ struct InfoRow: View {
     }
 }
 
-struct ShareSheet: UIViewControllerRepresentable {
-    let activityItems: [Any]
 
-    func makeUIViewController(context: Context) -> UIActivityViewController {
-        UIActivityViewController(activityItems: activityItems, applicationActivities: nil)
+struct BackupShareButton: View {
+    let medications: [Medication]
+
+    private var backupURL: URL? {
+        guard let data = BackupManager.createBackup(from: medications) else { return nil }
+        let tempDir = FileManager.default.temporaryDirectory
+        let formatter = DateFormatter()
+        formatter.dateFormat = "yyyy-MM-dd"
+        let filename = "MedikamentenTracker-Backup-\(formatter.string(from: Date())).json"
+        let url = tempDir.appendingPathComponent(filename)
+        try? data.write(to: url)
+        return url
     }
 
-    func updateUIViewController(_ uiViewController: UIActivityViewController, context: Context) {}
+    var body: some View {
+        if let url = backupURL {
+            ShareLink(item: url) {
+                HStack {
+                    Image(systemName: "paperplane.fill")
+                        .foregroundColor(AppTheme.accentLight)
+                    Text("Backup versenden")
+                        .foregroundColor(AppTheme.textPrimary)
+                    Spacer()
+                    Text("E-Mail, WhatsApp, …")
+                        .font(.caption)
+                        .foregroundColor(AppTheme.textSecondary)
+                }
+                .padding()
+                .background(AppTheme.background)
+                .clipShape(RoundedRectangle(cornerRadius: 10))
+            }
+        }
+    }
 }
 
 #Preview {
