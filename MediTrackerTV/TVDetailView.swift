@@ -61,7 +61,7 @@ struct TVDetailView: View {
                         DetailRow(icon: "calendar.badge.exclamationmark", label: "Reicht bis", value: formattedDate(endDate))
                     }
                 } else {
-                    DetailRow(icon: "hand.tap.fill", label: "Genommen", value: "\(medication.manualConsumption) Tabletten")
+                    DetailRow(icon: "hand.tap.fill", label: "Genommen", value: "\(medication.consumedTablets.formatted()) Tabletten")
                 }
 
                 DetailRow(icon: "sunrise.fill", label: "Einnahmezeit", value: medication.intakeTimes.label)

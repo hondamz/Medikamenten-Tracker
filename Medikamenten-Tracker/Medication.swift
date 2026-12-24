@@ -55,6 +55,10 @@ final class Medication {
     var manualConsumption: Int = 0
     var intakeTimeRawValue: Int = 0
     var bonusTablets: Int = 0
+    /// Name des zugeordneten Medikaments in Health, leer = nicht verknüpft
+    var healthName: String = ""
+    /// Aus Health berechnet: bei regelmäßiger Einnahme die Abweichung vom Plan, bei Bedarf die genommene Menge
+    var healthCorrection: Double = 0
 
     /// Einnahmezeiten als OptionSet
     var intakeTimes: IntakeTime {
@@ -127,9 +131,9 @@ final class Medication {
     /// Verbrauchte Tabletten (Tagesverbrauch × Tage + manuell)
     var consumedTablets: Double {
         if isOnDemand {
-            return Double(manualConsumption)
+            return Double(manualConsumption) + healthCorrection
         }
-        return Double(daysSinceReceived) * dailyConsumption + Double(manualConsumption)
+        return Double(daysSinceReceived) * dailyConsumption + Double(manualConsumption) + healthCorrection
     }
 
     var totalSupply: Int {

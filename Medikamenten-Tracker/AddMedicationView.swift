@@ -74,6 +74,11 @@ struct AddMedicationView: View {
             }
             .sheet(item: $editingMedication) { medication in
                 MedicationFormSheet(medication: medication) { name, packageSize, receivedDate, dailyDosage, isOnDemand, intakeTimes in
+                    // Der bisherige Health-Wert gilt nur für den alten Plan und wird unten neu berechnet.
+                    if medication.receivedDate != receivedDate || medication.dailyDosage != dailyDosage
+                        || medication.isOnDemand != isOnDemand || medication.intakeTimes != intakeTimes {
+                        medication.healthCorrection = 0
+                    }
                     medication.name = name
                     medication.packageSize = packageSize
                     medication.receivedDate = receivedDate
@@ -82,6 +87,7 @@ struct AddMedicationView: View {
                     medication.intakeTimes = intakeTimes
                     WidgetDataExporter.export(from: modelContext)
                     NotificationManager.shared.rescheduleAll(from: modelContext)
+                    Task { await HealthSync.run(in: modelContext) }
                 }
             }
             .alert("Nachschub hinzufügen?", isPresented: Binding(
@@ -247,7 +253,7 @@ struct MedicationFormSheet: View {
                         }
 
                         // Packungsgröße
-                        FormField(label: "Tabletten in der Verpackung") {
+                        FormField(label: "Menge in der Verpackung (Tabletten, Tropfen, Hübe)") {
                             TextField("z.B. 30", text: $packageSize)
                                 #if canImport(UIKit)
                                 .keyboardType(.numberPad)
@@ -304,8 +310,8 @@ struct MedicationFormSheet: View {
                         // Dosis (nur wenn regulär)
                         if !isOnDemand {
                             let dosageLabel = selectedIntakeTimes.count > 0
-                                ? "Tabletten pro Einnahme (\(selectedIntakeTimes.count)× täglich = \(dosagePreviewText))"
-                                : "Tabletten pro Tag"
+                                ? "Menge pro Einnahme (\(selectedIntakeTimes.count)× täglich = \(dosagePreviewText))"
+                                : "Menge pro Tag"
 
                             FormField(label: dosageLabel) {
                                 TextField("z.B. 1", text: $dailyDosage)

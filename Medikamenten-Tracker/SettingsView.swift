@@ -6,6 +6,7 @@ struct SettingsView: View {
     @Environment(\.modelContext) private var modelContext
     @Query(sort: \Medication.name) private var medications: [Medication]
     @State private var showReport = false
+    @State private var showHealthCheck = false
     @State private var showExportSheet = false
     @State private var showImportPicker = false
     @State private var showImportAlert = false
@@ -65,6 +66,31 @@ struct SettingsView: View {
                                         .font(.headline)
                                         .foregroundColor(AppTheme.textPrimary)
                                     Text("Übersicht aller Medikamente und Kalender")
+                                        .font(.caption)
+                                        .foregroundColor(AppTheme.textSecondary)
+                                }
+                                Spacer()
+                                Image(systemName: "chevron.right")
+                                    .foregroundColor(AppTheme.textSecondary)
+                            }
+                            .padding()
+                            .background(AppTheme.cardBackground)
+                            .clipShape(RoundedRectangle(cornerRadius: 14))
+                        }
+
+                        // Apple Health
+                        Button {
+                            showHealthCheck = true
+                        } label: {
+                            HStack {
+                                Image(systemName: "heart.text.square.fill")
+                                    .font(.title2)
+                                    .foregroundColor(AppTheme.accentLight)
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Text("Apple Health")
+                                        .font(.headline)
+                                        .foregroundColor(AppTheme.textPrimary)
+                                    Text("Einnahmen für den Vorrat übernehmen")
                                         .font(.caption)
                                         .foregroundColor(AppTheme.textSecondary)
                                 }
@@ -352,6 +378,9 @@ struct SettingsView: View {
             .sheet(isPresented: $showReport) {
                 ReportView()
             }
+            .sheet(isPresented: $showHealthCheck) {
+                HealthCheckView()
+            }
             .fileExporter(
                 isPresented: $showExportSheet,
                 document: backupDocument,
@@ -444,7 +473,7 @@ struct OnDemandConsumptionRow: View {
                 Text(medication.name)
                     .font(.subheadline)
                     .foregroundColor(AppTheme.textPrimary)
-                Text("Genommen: \(medication.manualConsumption) von \(medication.packageSize)")
+                Text("Genommen: \(medication.consumedTablets.formatted()) von \(medication.totalSupply)")
                     .font(.caption)
                     .foregroundColor(AppTheme.textSecondary)
             }
@@ -468,7 +497,7 @@ struct OnDemandConsumptionRow: View {
                     .frame(minWidth: 30)
 
                 Button {
-                    if medication.manualConsumption < medication.packageSize {
+                    if medication.remainingTablets >= 1 {
                         medication.manualConsumption += 1
                     }
                 } label: {

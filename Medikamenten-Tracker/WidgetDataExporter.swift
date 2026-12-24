@@ -24,7 +24,8 @@ enum WidgetDataExporter {
                 isOnDemand: med.isOnDemand,
                 manualConsumption: med.manualConsumption,
                 intakeTimeRawValue: med.intakeTimeRawValue,
-                bonusTablets: med.bonusTablets
+                bonusTablets: med.bonusTablets,
+                healthCorrection: med.healthCorrection
             )
         }
 

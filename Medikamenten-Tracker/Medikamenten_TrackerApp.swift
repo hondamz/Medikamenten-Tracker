@@ -46,6 +46,7 @@ struct Medikamenten_TrackerApp: App {
                         _ = await NotificationManager.shared.requestPermission()
                         NotificationManager.shared.rescheduleAll(from: sharedModelContainer.mainContext)
                     }
+                    await HealthSync.run(in: sharedModelContainer.mainContext)
                 }
                 .onReceive(NotificationCenter.default.publisher(for: .NSPersistentStoreRemoteChange)) { _ in
                     Task { @MainActor in
@@ -58,6 +59,9 @@ struct Medikamenten_TrackerApp: App {
         .onChange(of: scenePhase) { _, newPhase in
             Task { @MainActor in
                 WidgetDataExporter.export(from: sharedModelContainer.mainContext)
+                if newPhase == .active {
+                    await HealthSync.run(in: sharedModelContainer.mainContext)
+                }
                 if newPhase == .background || newPhase == .inactive {
                     NotificationManager.shared.rescheduleAll(from: sharedModelContainer.mainContext)
                 }

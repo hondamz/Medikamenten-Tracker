@@ -15,7 +15,7 @@ struct MacDetailView: View {
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 170), spacing: 12)], spacing: 12) {
                     MacMetric(label: "Vorrat", value: "\(Int(medication.remainingTablets)) von \(medication.totalSupply)")
                     if medication.isOnDemand {
-                        MacMetric(label: "Genommen", value: "\(medication.manualConsumption)")
+                        MacMetric(label: "Genommen", value: medication.consumedTablets.formatted())
                     } else {
                         MacMetric(label: "Tagesdosis", value: medication.dailyConsumption.formatted(.number.locale(Locale(identifier: "de_DE"))))
                         MacMetric(label: "Einnahme", value: medication.intakeTimes.displayText)
@@ -117,7 +117,7 @@ struct MacDetailView: View {
         let now = SupplyPoint(date: startOfToday, tablets: medication.remainingTablets)
         guard medication.remainingTablets == 0 else { return [start, now] }
 
-        let supply = max(0, Double(medication.totalSupply - medication.manualConsumption))
+        let supply = max(0, Double(medication.totalSupply - medication.manualConsumption) - medication.healthCorrection)
         let daysUntilEmpty = Int((supply / medication.dailyConsumption).rounded(.up))
         guard daysUntilEmpty > 0,
               let empty = Calendar.current.date(byAdding: .day, value: daysUntilEmpty, to: received),
