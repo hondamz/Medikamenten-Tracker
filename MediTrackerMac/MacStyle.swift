@@ -14,7 +14,7 @@ extension Medication {
     }
 
     var remainingText: String {
-        if isOnDemand { return "\(Int(remainingTablets)) übrig" }
+        if isOnDemand { return "\(remainingAmountText) übrig" }
         switch remainingDays {
         case ...0: return "Aufgebraucht"
         case 1: return "Noch 1 Tag"

@@ -13,16 +13,16 @@ struct MacDetailView: View {
                     supplyChart
                 }
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 170), spacing: 12)], spacing: 12) {
-                    MacMetric(label: "Vorrat", value: "\(Int(medication.remainingTablets)) von \(medication.totalSupply)")
+                    MacMetric(label: "Vorrat", value: "\(Int(medication.remainingTablets)) von \(medication.unit.text(medication.totalSupply))")
                     if medication.isOnDemand {
-                        MacMetric(label: "Genommen", value: medication.consumedTablets.formatted())
+                        MacMetric(label: "Genommen", value: medication.unit.text(medication.consumedTablets))
                     } else {
-                        MacMetric(label: "Tagesdosis", value: medication.dailyConsumption.formatted(.number.locale(Locale(identifier: "de_DE"))))
+                        MacMetric(label: "Tagesdosis", value: medication.unit.text(medication.dailyConsumption))
                         MacMetric(label: "Einnahme", value: medication.intakeTimes.displayText)
                     }
-                    MacMetric(label: "Packungsgröße", value: "\(medication.packageSize)")
+                    MacMetric(label: "Packungsgröße", value: medication.unit.text(medication.packageSize))
                     if medication.bonusTablets > 0 {
-                        MacMetric(label: "Nachschub", value: "+\(medication.bonusTablets)")
+                        MacMetric(label: "Nachschub", value: "+\(medication.unit.text(medication.bonusTablets))")
                     }
                     MacMetric(label: "Erhalten am", value: dateText(medication.receivedDate))
                 }

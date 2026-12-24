@@ -39,11 +39,11 @@ enum ReportExporter {
             } else {
                 lines.append("  Typ:              Regelmäßig")
                 if med.intakeTimes.count > 0 {
-                    lines.append("  Pro Einnahme:     \(String(format: "%.1f", med.dailyDosage)) Tabletten")
+                    lines.append("  Pro Einnahme:     \(med.unit.text(med.dailyDosage))")
                     lines.append("  Einnahmen/Tag:    \(med.intakesPerDay)× (\(med.intakeTimes.displayText))")
-                    lines.append("  Tagesverbrauch:   \(String(format: "%.1f", med.dailyConsumption)) Tabletten/Tag")
+                    lines.append("  Tagesverbrauch:   \(med.unit.text(med.dailyConsumption))/Tag")
                 } else {
-                    lines.append("  Dosis:            \(String(format: "%.1f", med.dailyConsumption)) Tabletten/Tag")
+                    lines.append("  Dosis:            \(med.unit.text(med.dailyConsumption))/Tag")
                 }
             }
 
@@ -52,12 +52,12 @@ enum ReportExporter {
             }
 
             if med.bonusTablets > 0 {
-                lines.append("  Gesamtvorrat:     \(med.totalSupply) Tabletten (\(med.packageSize) + \(med.bonusTablets) Nachschub)")
+                lines.append("  Gesamtvorrat:     \(med.unit.text(med.totalSupply)) (\(med.packageSize) + \(med.bonusTablets) Nachschub)")
             } else {
-                lines.append("  Packungsgröße:    \(med.packageSize) Tabletten")
+                lines.append("  Packungsgröße:    \(med.unit.text(med.packageSize))")
             }
             lines.append("  Erhalten am:      \(dateFormatter.string(from: med.receivedDate))")
-            lines.append("  Noch verfügbar:   \(Int(med.remainingTablets)) Tabletten")
+            lines.append("  Noch verfügbar:   \(med.remainingAmountText)")
 
             if !med.isOnDemand {
                 lines.append("  Reicht bis:       \(dateFormatter.string(from: med.depletionDate))")
@@ -181,7 +181,7 @@ enum ReportExporter {
             if !med.isOnDemand {
                 if med.intakeTimes.count > 0 {
                     drawText("Pro Einnahme:", at: CGPoint(x: labelX, y: yPos), font: bodyFont, color: .darkGray)
-                    drawText("\(String(format: "%.1f", med.dailyDosage)) Tabletten", at: CGPoint(x: valueX, y: yPos), font: bodyFont)
+                    drawText("\(med.unit.text(med.dailyDosage))", at: CGPoint(x: valueX, y: yPos), font: bodyFont)
                     yPos += 16
 
                     drawText("Einnahmen/Tag:", at: CGPoint(x: labelX, y: yPos), font: bodyFont, color: .darkGray)
@@ -189,11 +189,11 @@ enum ReportExporter {
                     yPos += 16
 
                     drawText("Tagesverbrauch:", at: CGPoint(x: labelX, y: yPos), font: bodyFont, color: .darkGray)
-                    drawText("\(String(format: "%.1f", med.dailyConsumption)) Tabletten/Tag", at: CGPoint(x: valueX, y: yPos), font: bodyFont)
+                    drawText("\(med.unit.text(med.dailyConsumption))/Tag", at: CGPoint(x: valueX, y: yPos), font: bodyFont)
                     yPos += 16
                 } else {
                     drawText("Dosis:", at: CGPoint(x: labelX, y: yPos), font: bodyFont, color: .darkGray)
-                    drawText("\(String(format: "%.1f", med.dailyConsumption)) Tabletten/Tag", at: CGPoint(x: valueX, y: yPos), font: bodyFont)
+                    drawText("\(med.unit.text(med.dailyConsumption))/Tag", at: CGPoint(x: valueX, y: yPos), font: bodyFont)
                     yPos += 16
                 }
             }
@@ -205,7 +205,7 @@ enum ReportExporter {
             }
 
             drawText("Noch verfügbar:", at: CGPoint(x: labelX, y: yPos), font: bodyFont, color: .darkGray)
-            drawText("\(Int(med.remainingTablets)) von \(med.packageSize) Tabletten", at: CGPoint(x: valueX, y: yPos), font: bodyFont)
+            drawText("\(Int(med.remainingTablets)) von \(med.unit.text(med.totalSupply))", at: CGPoint(x: valueX, y: yPos), font: bodyFont)
             yPos += 16
 
             if !med.isOnDemand {

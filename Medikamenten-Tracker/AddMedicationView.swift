@@ -58,7 +58,7 @@ struct AddMedicationView: View {
                 }
             }
             .sheet(isPresented: $showingAddSheet) {
-                MedicationFormSheet(medication: nil) { name, packageSize, receivedDate, dailyDosage, isOnDemand, intakeTimes in
+                MedicationFormSheet(medication: nil) { name, packageSize, receivedDate, dailyDosage, isOnDemand, intakeTimes, unit in
                     let med = Medication(
                         name: name,
                         packageSize: packageSize,
@@ -67,13 +67,14 @@ struct AddMedicationView: View {
                         isOnDemand: isOnDemand,
                         intakeTimes: intakeTimes
                     )
+                    med.unit = unit
                     modelContext.insert(med)
                     WidgetDataExporter.export(from: modelContext)
                     NotificationManager.shared.rescheduleAll(from: modelContext)
                 }
             }
             .sheet(item: $editingMedication) { medication in
-                MedicationFormSheet(medication: medication) { name, packageSize, receivedDate, dailyDosage, isOnDemand, intakeTimes in
+                MedicationFormSheet(medication: medication) { name, packageSize, receivedDate, dailyDosage, isOnDemand, intakeTimes, unit in
                     // Der bisherige Health-Wert gilt nur für den alten Plan und wird unten neu berechnet.
                     if medication.receivedDate != receivedDate || medication.dailyDosage != dailyDosage
                         || medication.isOnDemand != isOnDemand || medication.intakeTimes != intakeTimes {
@@ -85,6 +86,7 @@ struct AddMedicationView: View {
                     medication.dailyDosage = dailyDosage
                     medication.isOnDemand = isOnDemand
                     medication.intakeTimes = intakeTimes
+                    medication.unit = unit
                     WidgetDataExporter.export(from: modelContext)
                     NotificationManager.shared.rescheduleAll(from: modelContext)
                     Task { await HealthSync.run(in: modelContext) }
@@ -105,7 +107,7 @@ struct AddMedicationView: View {
                 }
             } message: {
                 if let med = refillMedication {
-                    Text("Neue Packung mit \(med.packageSize) Tabletten zu \(med.name) hinzufügen?")
+                    Text("Neue Packung mit \(med.unit.text(med.packageSize)) zu \(med.name) hinzufügen?")
                 }
             }
         }
@@ -129,9 +131,9 @@ struct MedicationEditCard: View {
 
                 HStack(spacing: 16) {
                     Label(medication.bonusTablets > 0
-                        ? "\(medication.totalSupply) Stk. (\(medication.packageSize)+\(medication.bonusTablets))"
-                        : "\(medication.packageSize) Stk.",
-                        systemImage: "pills")
+                        ? "\(medication.unit.text(medication.totalSupply)) (\(medication.packageSize)+\(medication.bonusTablets))"
+                        : medication.unit.text(medication.packageSize),
+                        systemImage: medication.unit.icon)
                         .font(.caption)
                         .foregroundColor(AppTheme.textSecondary)
 
@@ -211,7 +213,7 @@ struct MedicationFormSheet: View {
     @Environment(\.dismiss) private var dismiss
 
     let medication: Medication?
-    let onSave: (String, Int, Date, Double, Bool, IntakeTime) -> Void
+    let onSave: (String, Int, Date, Double, Bool, IntakeTime, DoseUnit) -> Void
 
     @State private var name: String = ""
     @State private var packageSize: String = ""
@@ -219,6 +221,7 @@ struct MedicationFormSheet: View {
     @State private var dailyDosage: String = "1"
     @State private var isOnDemand: Bool = false
     @State private var selectedIntakeTimes: IntakeTime = []
+    @State private var unit: DoseUnit = .tablet
 
     var isValid: Bool {
         !name.trimmingCharacters(in: .whitespaces).isEmpty
@@ -252,8 +255,22 @@ struct MedicationFormSheet: View {
                                 .foregroundColor(AppTheme.textPrimary)
                         }
 
+                        // Einheit
+                        FormField(label: "Einheit") {
+                            Picker("Einheit", selection: $unit) {
+                                ForEach(DoseUnit.allCases) { Text($0.plural).tag($0) }
+                            }
+                            .labelsHidden()
+                            .pickerStyle(.menu)
+                            .tint(AppTheme.accentLight)
+                            .padding(8)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .background(AppTheme.cardBackground)
+                            .clipShape(RoundedRectangle(cornerRadius: 10))
+                        }
+
                         // Packungsgröße
-                        FormField(label: "Menge in der Verpackung (Tabletten, Tropfen, Hübe)") {
+                        FormField(label: "\(unit.plural) in der Verpackung") {
                             TextField("z.B. 30", text: $packageSize)
                                 #if canImport(UIKit)
                                 .keyboardType(.numberPad)
@@ -310,8 +327,8 @@ struct MedicationFormSheet: View {
                         // Dosis (nur wenn regulär)
                         if !isOnDemand {
                             let dosageLabel = selectedIntakeTimes.count > 0
-                                ? "Menge pro Einnahme (\(selectedIntakeTimes.count)× täglich = \(dosagePreviewText))"
-                                : "Menge pro Tag"
+                                ? "\(unit.plural) pro Einnahme (\(selectedIntakeTimes.count)× täglich = \(dosagePreviewText))"
+                                : "\(unit.plural) pro Tag"
 
                             FormField(label: dosageLabel) {
                                 TextField("z.B. 1", text: $dailyDosage)
@@ -343,7 +360,8 @@ struct MedicationFormSheet: View {
                             receivedDate,
                             dosage,
                             isOnDemand,
-                            selectedIntakeTimes
+                            selectedIntakeTimes,
+                            unit
                         )
                         dismiss()
                     }
@@ -360,6 +378,7 @@ struct MedicationFormSheet: View {
                     dailyDosage = "\(med.dailyDosage)"
                     isOnDemand = med.isOnDemand
                     selectedIntakeTimes = med.intakeTimes
+                    unit = med.unit
                 }
             }
         }

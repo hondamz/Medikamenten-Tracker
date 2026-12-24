@@ -15,7 +15,7 @@ struct WatchMedicationRow: View {
                     .lineLimit(1)
 
                 if medication.isOnDemand {
-                    Text("\(Int(medication.remainingTablets)) Stk.")
+                    Text(medication.remainingAmountText)
                         .font(.caption2)
                         .foregroundStyle(.secondary)
                 } else {

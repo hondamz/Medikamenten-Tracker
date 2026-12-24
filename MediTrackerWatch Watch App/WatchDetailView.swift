@@ -16,10 +16,10 @@ struct WatchDetailView: View {
 
                 if medication.isOnDemand {
                     InfoItem(label: "Typ", value: "Bei Bedarf")
-                    InfoItem(label: "Verfügbar", value: "\(Int(medication.remainingTablets)) von \(medication.totalSupply) Stk.")
+                    InfoItem(label: "Verfügbar", value: "\(Int(medication.remainingTablets)) von \(medication.unit.text(medication.totalSupply))")
                 } else {
                     InfoItem(label: "Verbleibend", value: "\(medication.remainingDays) Tage")
-                    InfoItem(label: "Tabletten", value: "\(Int(medication.remainingTablets)) von \(medication.totalSupply)")
+                    InfoItem(label: "Vorrat", value: "\(Int(medication.remainingTablets)) von \(medication.unit.text(medication.totalSupply))")
                     InfoItem(label: "Dosis", value: medication.dosageShortDescription)
                     InfoItem(label: "Reicht bis", value: formattedDate(medication.depletionDate))
 

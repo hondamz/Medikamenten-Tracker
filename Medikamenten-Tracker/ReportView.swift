@@ -236,7 +236,7 @@ struct ReportMedicationRow: View {
                     Text("Verfügbar heute")
                         .font(.caption)
                         .foregroundColor(AppTheme.textSecondary)
-                    Text("\(Int(medication.remainingTablets)) Tabletten")
+                    Text(medication.remainingAmountText)
                         .font(.title3)
                         .fontWeight(.semibold)
                         .foregroundColor(AppTheme.textPrimary)

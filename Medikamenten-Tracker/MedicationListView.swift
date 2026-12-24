@@ -81,9 +81,9 @@ struct MedicationStatusCard: View {
             HStack(spacing: 20) {
                 // Restliche Tabletten
                 HStack(spacing: 6) {
-                    Image(systemName: "pills.fill")
+                    Image(systemName: medication.unit.icon)
                         .foregroundColor(AppTheme.accent)
-                    Text("\(Int(medication.remainingTablets)) Tabletten übrig")
+                    Text("\(medication.remainingAmountText) übrig")
                         .font(.subheadline)
                         .foregroundColor(AppTheme.textSecondary)
                 }
@@ -101,6 +101,10 @@ struct MedicationStatusCard: View {
                             .fontWeight(isLow ? .bold : .regular)
                     }
                 }
+            }
+
+            if medication.isOnDemand {
+                OnDemandIntakeRow(medication: medication)
             }
 
             // Fortschrittsbalken
@@ -143,4 +147,47 @@ struct MedicationStatusCard: View {
     MedicationListView()
         .background(AppTheme.background)
         .modelContainer(for: Medication.self, inMemory: true)
+}
+
+/// Erfasst Einnahmen bei Bedarf. Bei Verknüpfung mit Health kommen sie von dort, sonst würden sie doppelt zählen.
+struct OnDemandIntakeRow: View {
+    let medication: Medication
+    @Environment(\.modelContext) private var modelContext
+
+    var body: some View {
+        HStack(spacing: 14) {
+            Text("Genommen: \(medication.unit.text(medication.consumedTablets))")
+                .font(.subheadline)
+                .foregroundColor(AppTheme.textSecondary)
+
+            Spacer()
+
+            if medication.healthName.isEmpty {
+                button("minus.circle.fill", label: "Einnahme zurücknehmen", enabled: medication.manualConsumption > 0) {
+                    medication.manualConsumption -= 1
+                }
+                button("plus.circle.fill", label: "Einnahme erfassen", enabled: medication.remainingTablets >= 1) {
+                    medication.manualConsumption += 1
+                }
+            } else {
+                Label("aus Health", systemImage: "heart.fill")
+                    .font(.caption)
+                    .foregroundColor(AppTheme.textSecondary)
+            }
+        }
+    }
+
+    private func button(_ icon: String, label: String, enabled: Bool, action: @escaping () -> Void) -> some View {
+        Button {
+            action()
+            WidgetDataExporter.export(from: modelContext)
+        } label: {
+            Image(systemName: icon)
+                .font(.title)
+                .foregroundColor(enabled ? AppTheme.accentLight : AppTheme.textSecondary.opacity(0.4))
+        }
+        .buttonStyle(.plain)
+        .disabled(!enabled)
+        .accessibilityLabel(label)
+    }
 }

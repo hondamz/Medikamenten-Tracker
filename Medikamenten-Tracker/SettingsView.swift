@@ -103,6 +103,24 @@ struct SettingsView: View {
                             .clipShape(RoundedRectangle(cornerRadius: 14))
                         }
 
+                        // iCloud Sync Info
+                        VStack(alignment: .leading, spacing: 8) {
+                            HStack(spacing: 10) {
+                                Image(systemName: "icloud.fill")
+                                    .foregroundColor(AppTheme.accent)
+                                Text("iCloud Synchronisierung")
+                                    .font(.headline)
+                                    .foregroundColor(AppTheme.textPrimary)
+                            }
+                            Text("Deine Medikamente werden automatisch über iCloud zwischen deinen Geräten synchronisiert. Ein manuelles Backup ist weiterhin empfehlenswert.")
+                                .font(.caption)
+                                .foregroundColor(AppTheme.textSecondary)
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding()
+                        .background(AppTheme.cardBackground)
+                        .clipShape(RoundedRectangle(cornerRadius: 14))
+
                         // Erinnerungen
                         VStack(alignment: .leading, spacing: 12) {
                             HStack(spacing: 10) {
@@ -167,23 +185,6 @@ struct SettingsView: View {
                         .padding()
                         .background(AppTheme.cardBackground)
                         .clipShape(RoundedRectangle(cornerRadius: 14))
-
-                        // Bedarfsmedikamente - manuelle Einnahme
-                        let onDemandMeds = medications.filter { $0.isOnDemand }
-                        if !onDemandMeds.isEmpty {
-                            VStack(alignment: .leading, spacing: 12) {
-                                Text("Bedarfsmedikamente - Einnahme erfassen")
-                                    .font(.headline)
-                                    .foregroundColor(AppTheme.textPrimary)
-
-                                ForEach(onDemandMeds) { med in
-                                    OnDemandConsumptionRow(medication: med)
-                                }
-                            }
-                            .padding()
-                            .background(AppTheme.cardBackground)
-                            .clipShape(RoundedRectangle(cornerRadius: 14))
-                        }
 
                         // Default Speicherpfad
                         VStack(alignment: .leading, spacing: 12) {
@@ -253,7 +254,7 @@ struct SettingsView: View {
                         // Datensicherung
                         VStack(alignment: .leading, spacing: 12) {
                             HStack(spacing: 10) {
-                                Image(systemName: "externaldrive.fill.badge.shield.checkmark")
+                                Image(systemName: "externaldrive.fill.badge.checkmark")
                                     .foregroundColor(AppTheme.accent)
                                 Text("Datensicherung")
                                     .font(.headline)
@@ -271,7 +272,7 @@ struct SettingsView: View {
                                 HStack {
                                     Image(systemName: "square.and.arrow.up")
                                         .foregroundColor(AppTheme.accentLight)
-                                    Text("Backup exportieren")
+                                    Text("Backup starten")
                                         .foregroundColor(AppTheme.textPrimary)
                                     Spacer()
                                     Text("\(medications.count) Medikamente")
@@ -314,6 +315,7 @@ struct SettingsView: View {
                         .background(AppTheme.cardBackground)
                         .clipShape(RoundedRectangle(cornerRadius: 14))
 
+
                         // Alle Daten löschen
                         VStack(alignment: .leading, spacing: 12) {
                             HStack(spacing: 10) {
@@ -344,23 +346,6 @@ struct SettingsView: View {
                             }
                             .disabled(medications.isEmpty)
                             .opacity(medications.isEmpty ? 0.5 : 1)
-                        }
-                        .padding()
-                        .background(AppTheme.cardBackground)
-                        .clipShape(RoundedRectangle(cornerRadius: 14))
-
-                        // iCloud Sync Info
-                        VStack(alignment: .leading, spacing: 8) {
-                            HStack(spacing: 10) {
-                                Image(systemName: "icloud.fill")
-                                    .foregroundColor(AppTheme.accent)
-                                Text("iCloud Synchronisierung")
-                                    .font(.headline)
-                                    .foregroundColor(AppTheme.textPrimary)
-                            }
-                            Text("Deine Medikamente werden automatisch über iCloud zwischen deinen Geräten synchronisiert. Ein manuelles Backup ist weiterhin empfehlenswert.")
-                                .font(.caption)
-                                .foregroundColor(AppTheme.textSecondary)
                         }
                         .padding()
                         .background(AppTheme.cardBackground)
@@ -405,7 +390,7 @@ struct SettingsView: View {
                     deleteAllMedications()
                 }
             } message: {
-                Text("Alle \(medications.count) Medikamente werden unwiderruflich gelöscht. Möchtest du vorher ein Backup erstellen?")
+                Text("Alle \(medications.count) Medikamente werden unwiderruflich gelöscht, durch iCloud auch auf deinen anderen Geräten. Möchtest du vorher ein Backup erstellen?")
             }
             .alert("Information", isPresented: $showImportAlert) {
                 Button("OK") { }
@@ -460,54 +445,8 @@ struct SettingsView: View {
         for medication in medications {
             modelContext.delete(medication)
         }
+        WidgetDataExporter.export(from: modelContext)
         NotificationManager.shared.cancelAll()
-    }
-}
-
-struct OnDemandConsumptionRow: View {
-    @Bindable var medication: Medication
-
-    var body: some View {
-        HStack {
-            VStack(alignment: .leading, spacing: 4) {
-                Text(medication.name)
-                    .font(.subheadline)
-                    .foregroundColor(AppTheme.textPrimary)
-                Text("Genommen: \(medication.consumedTablets.formatted()) von \(medication.totalSupply)")
-                    .font(.caption)
-                    .foregroundColor(AppTheme.textSecondary)
-            }
-
-            Spacer()
-
-            HStack(spacing: 12) {
-                Button {
-                    if medication.manualConsumption > 0 {
-                        medication.manualConsumption -= 1
-                    }
-                } label: {
-                    Image(systemName: "minus.circle.fill")
-                        .font(.title2)
-                        .foregroundColor(AppTheme.textSecondary)
-                }
-
-                Text("\(medication.manualConsumption)")
-                    .font(.headline)
-                    .foregroundColor(AppTheme.textPrimary)
-                    .frame(minWidth: 30)
-
-                Button {
-                    if medication.remainingTablets >= 1 {
-                        medication.manualConsumption += 1
-                    }
-                } label: {
-                    Image(systemName: "plus.circle.fill")
-                        .font(.title2)
-                        .foregroundColor(AppTheme.accentLight)
-                }
-            }
-        }
-        .padding(.vertical, 4)
     }
 }
 

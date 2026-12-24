@@ -43,16 +43,16 @@ struct TVDetailView: View {
 
             // Right: Details
             VStack(alignment: .leading, spacing: 24) {
-                DetailRow(icon: "pills.fill", label: "Packungsgroesse", value: "\(medication.packageSize) Tabletten")
+                DetailRow(icon: "pills.fill", label: "Packungsgröße", value: "\(medication.unit.text(medication.packageSize))")
 
                 if medication.bonusTablets > 0 {
-                    DetailRow(icon: "plus.square.fill", label: "Nachschub", value: "+\(medication.bonusTablets) Tabletten")
-                    DetailRow(icon: "sum", label: "Gesamtvorrat", value: "\(medication.totalSupply) Tabletten")
+                    DetailRow(icon: "plus.square.fill", label: "Nachschub", value: "+\(medication.unit.text(medication.bonusTablets))")
+                    DetailRow(icon: "sum", label: "Gesamtvorrat", value: "\(medication.unit.text(medication.totalSupply))")
                 }
 
                 if !medication.isOnDemand {
                     DetailRow(icon: "clock.fill", label: "Tagesdosis", value: dosageText)
-                    DetailRow(icon: "pills.circle", label: "Verbleibend", value: "\(Int(medication.remainingTablets)) Tabletten")
+                    DetailRow(icon: "pills.circle", label: "Verbleibend", value: medication.remainingAmountText)
 
                     DetailRow(icon: "calendar", label: "Erhalten am", value: formattedDate(medication.receivedDate))
 
@@ -61,7 +61,7 @@ struct TVDetailView: View {
                         DetailRow(icon: "calendar.badge.exclamationmark", label: "Reicht bis", value: formattedDate(endDate))
                     }
                 } else {
-                    DetailRow(icon: "hand.tap.fill", label: "Genommen", value: "\(medication.consumedTablets.formatted()) Tabletten")
+                    DetailRow(icon: "hand.tap.fill", label: "Genommen", value: medication.unit.text(medication.consumedTablets))
                 }
 
                 DetailRow(icon: "sunrise.fill", label: "Einnahmezeit", value: medication.intakeTimes.label)

@@ -45,6 +45,50 @@ struct IntakeTime: OptionSet, Codable, Hashable {
     }
 }
 
+/// Einheit, in der ein Medikament gezählt wird
+enum DoseUnit: String, CaseIterable, Identifiable {
+    case tablet, capsule, drop, puff, milliliter, piece
+
+    var id: String { rawValue }
+
+    var singular: String {
+        switch self {
+        case .tablet: return "Tablette"
+        case .capsule: return "Kapsel"
+        case .drop: return "Tropfen"
+        case .puff: return "Hub"
+        case .milliliter: return "ml"
+        case .piece: return "Stück"
+        }
+    }
+
+    var plural: String {
+        switch self {
+        case .tablet: return "Tabletten"
+        case .capsule: return "Kapseln"
+        case .puff: return "Hübe"
+        case .drop, .milliliter, .piece: return singular
+        }
+    }
+
+    var icon: String {
+        switch self {
+        case .tablet, .piece: return "pills.fill"
+        case .capsule: return "capsule.fill"
+        case .drop, .milliliter: return "drop.fill"
+        case .puff: return "wind"
+        }
+    }
+
+    /// z.B. "1 Tablette", "1.278 Tropfen", "0,5 Tabletten"
+    func text(_ amount: Double) -> String {
+        let number = amount.formatted(.number.precision(.fractionLength(0...1)).locale(Locale(identifier: "de_DE")))
+        return "\(number) \(amount == 1 ? singular : plural)"
+    }
+
+    func text(_ amount: Int) -> String { text(Double(amount)) }
+}
+
 @Model
 final class Medication {
     var name: String = ""
@@ -55,6 +99,7 @@ final class Medication {
     var manualConsumption: Int = 0
     var intakeTimeRawValue: Int = 0
     var bonusTablets: Int = 0
+    var unitRawValue: String = DoseUnit.tablet.rawValue
     /// Name des zugeordneten Medikaments in Health, leer = nicht verknüpft
     var healthName: String = ""
     /// Aus Health berechnet: bei regelmäßiger Einnahme die Abweichung vom Plan, bei Bedarf die genommene Menge
@@ -64,6 +109,11 @@ final class Medication {
     var intakeTimes: IntakeTime {
         get { IntakeTime(rawValue: intakeTimeRawValue) }
         set { intakeTimeRawValue = newValue.rawValue }
+    }
+
+    var unit: DoseUnit {
+        get { DoseUnit(rawValue: unitRawValue) ?? .tablet }
+        set { unitRawValue = newValue.rawValue }
     }
 
     init(
@@ -143,6 +193,9 @@ final class Medication {
     var remainingTablets: Double {
         max(0, Double(totalSupply) - consumedTablets)
     }
+
+    /// Restmenge mit Einheit, auf ganze Einheiten abgerundet
+    var remainingAmountText: String { unit.text(Int(remainingTablets)) }
 
     /// Anzahl verbleibender Tage
     var remainingDays: Int {

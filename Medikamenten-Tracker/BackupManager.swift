@@ -16,6 +16,7 @@ struct MedicationBackup: Codable {
     let bonusTablets: Int?
     let healthName: String?
     let healthCorrection: Double?
+    let unitRawValue: String?
 }
 
 struct AppBackup: Codable {
@@ -41,12 +42,13 @@ enum BackupManager {
                 intakeTimeRawValue: med.intakeTimeRawValue,
                 bonusTablets: med.bonusTablets,
                 healthName: med.healthName,
-                healthCorrection: med.healthCorrection
+                healthCorrection: med.healthCorrection,
+                unitRawValue: med.unitRawValue
             )
         }
 
         let backup = AppBackup(
-            version: 4,
+            version: 5,
             exportDate: Date(),
             medications: backupMeds
         )
@@ -79,6 +81,7 @@ enum BackupManager {
             medication.bonusTablets = backupMed.bonusTablets ?? 0
             medication.healthName = backupMed.healthName ?? ""
             medication.healthCorrection = backupMed.healthCorrection ?? 0
+            medication.unitRawValue = backupMed.unitRawValue ?? DoseUnit.tablet.rawValue
             context.insert(medication)
             importedCount += 1
         }
