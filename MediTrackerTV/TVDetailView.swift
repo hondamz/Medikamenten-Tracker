@@ -95,9 +95,8 @@ struct TVDetailView: View {
     private var statusColor: Color {
         if medication.isOnDemand { return .blue }
         let days = medication.remainingDays
-        if days <= 0 { return .red }
-        if days <= 3 { return .orange }
-        if days <= 7 { return .yellow }
+        if days < 7 { return .red }
+        if days < 14 { return .orange }
         return .green
     }
 }

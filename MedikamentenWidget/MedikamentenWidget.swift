@@ -98,9 +98,8 @@ struct FirstDepletionProvider: TimelineProvider {
 // MARK: - Helpers
 
 private func depletionColor(forDays days: Int) -> Color {
-    if days <= 0 { return WidgetTheme.danger }
-    if days <= 7 { return WidgetTheme.warning }
-    if days <= 14 { return Color.yellow }
+    if days < 7 { return WidgetTheme.danger }
+    if days < 14 { return WidgetTheme.warning }
     return WidgetTheme.success
 }
 

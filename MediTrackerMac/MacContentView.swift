@@ -12,6 +12,12 @@ struct MacContentView: View {
                     .tag(med)
             }
             .navigationTitle("Medikamente")
+            .safeAreaInset(edge: .bottom) {
+                Text("Version \(AppVersion.displayText)")
+                    .font(.caption)
+                    .foregroundColor(.secondary)
+                    .padding(8)
+            }
             .overlay {
                 if medications.isEmpty {
                     ContentUnavailableView {
@@ -85,9 +91,8 @@ struct MacMedicationRow: View {
     private var statusColor: Color {
         if medication.isOnDemand { return .blue }
         let days = medication.remainingDays
-        if days <= 0 { return .red }
-        if days <= 3 { return .orange }
-        if days <= 7 { return .yellow }
+        if days < 7 { return .red }
+        if days < 14 { return .orange }
         return .green
     }
 }

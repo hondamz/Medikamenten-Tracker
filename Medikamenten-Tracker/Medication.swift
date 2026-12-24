@@ -116,7 +116,12 @@ final class Medication {
 
     /// Anzahl der Tage seit Erhalt der Verpackung
     var daysSinceReceived: Int {
-        Calendar.current.dateComponents([.day], from: receivedDate, to: Date()).day ?? 0
+        let calendar = Calendar.current
+        return calendar.dateComponents(
+            [.day],
+            from: calendar.startOfDay(for: receivedDate),
+            to: calendar.startOfDay(for: Date())
+        ).day ?? 0
     }
 
     /// Verbrauchte Tabletten (Tagesverbrauch × Tage + manuell)

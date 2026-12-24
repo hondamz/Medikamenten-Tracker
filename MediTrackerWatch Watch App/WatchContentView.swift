@@ -14,16 +14,28 @@ struct WatchContentView: View {
                     Text("Keine Medikamente")
                         .font(.caption)
                         .foregroundStyle(.secondary)
+                    versionLabel
                 }
             } else {
-                List(sortedMedications) { med in
-                    NavigationLink(destination: WatchDetailView(medication: med)) {
-                        WatchMedicationRow(medication: med)
+                List {
+                    ForEach(sortedMedications) { med in
+                        NavigationLink(destination: WatchDetailView(medication: med)) {
+                            WatchMedicationRow(medication: med)
+                        }
                     }
+                    versionLabel
+                        .frame(maxWidth: .infinity)
+                        .listRowBackground(Color.clear)
                 }
                 .navigationTitle("Medi-Tracker")
             }
         }
+    }
+
+    private var versionLabel: some View {
+        Text("Version \(AppVersion.displayText)")
+            .font(.caption2)
+            .foregroundStyle(.secondary)
     }
 
     private var sortedMedications: [Medication] {

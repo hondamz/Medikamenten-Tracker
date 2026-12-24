@@ -37,8 +37,8 @@ struct WatchMedicationRow: View {
 
     private var statusColor: Color {
         let days = medication.remainingDays
-        if days <= 0 { return .red }
-        if days <= 7 { return .orange }
+        if days < 7 { return .red }
+        if days < 14 { return .orange }
         return .green
     }
 }

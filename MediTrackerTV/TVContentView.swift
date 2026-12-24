@@ -17,6 +17,7 @@ struct TVContentView: View {
                     Text("Erfasse Medikamente auf deinem iPhone oder iPad.")
                         .font(.callout)
                         .foregroundColor(.secondary)
+                    versionLabel
                 }
             } else {
                 ScrollView {
@@ -33,9 +34,18 @@ struct TVContentView: View {
                         }
                     }
                     .padding(60)
+
+                    versionLabel
+                        .padding(.bottom, 40)
                 }
             }
         }
+    }
+
+    private var versionLabel: some View {
+        Text("Version \(AppVersion.displayText)")
+            .font(.caption)
+            .foregroundColor(.secondary)
     }
 
     private var sortedMedications: [Medication] {
@@ -106,9 +116,8 @@ struct TVMedicationCard: View {
     private var statusColor: Color {
         if medication.isOnDemand { return .blue }
         let days = medication.remainingDays
-        if days <= 0 { return .red }
-        if days <= 3 { return .orange }
-        if days <= 7 { return .yellow }
+        if days < 7 { return .red }
+        if days < 14 { return .orange }
         return .green
     }
 }

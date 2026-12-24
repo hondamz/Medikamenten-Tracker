@@ -46,6 +46,7 @@ struct SettingsView: View {
                                 label: "Bei Bedarf",
                                 value: "\(medications.filter { $0.isOnDemand }.count)"
                             )
+                            InfoRow(icon: "info.circle.fill", label: "Version", value: AppVersion.displayText)
                         }
                         .padding()
                         .background(AppTheme.cardBackground)
@@ -196,6 +197,14 @@ struct SettingsView: View {
                                 .background(AppTheme.background)
                                 .clipShape(RoundedRectangle(cornerRadius: 10))
                             }
+                            .fileImporter(
+                                isPresented: $showPathPicker,
+                                allowedContentTypes: [.folder]
+                            ) { result in
+                                if case .success(let url) = result {
+                                    defaultReportPath = url.path
+                                }
+                            }
 
                             if !defaultReportPath.isEmpty {
                                 Button {
@@ -264,6 +273,12 @@ struct SettingsView: View {
                                 .padding()
                                 .background(AppTheme.background)
                                 .clipShape(RoundedRectangle(cornerRadius: 10))
+                            }
+                            .fileImporter(
+                                isPresented: $showImportPicker,
+                                allowedContentTypes: [.json]
+                            ) { result in
+                                importBackup(result: result)
                             }
 
                             // Versenden Button
@@ -350,20 +365,6 @@ struct SettingsView: View {
                 case .failure(let error):
                     importResultMessage = "Fehler beim Speichern: \(error.localizedDescription)"
                     showImportAlert = true
-                }
-            }
-            .fileImporter(
-                isPresented: $showImportPicker,
-                allowedContentTypes: [.json]
-            ) { result in
-                importBackup(result: result)
-            }
-            .fileImporter(
-                isPresented: $showPathPicker,
-                allowedContentTypes: [.folder]
-            ) { result in
-                if case .success(let url) = result {
-                    defaultReportPath = url.path
                 }
             }
             .alert("Alle Medikamente löschen?", isPresented: $showDeleteAllConfirmation) {

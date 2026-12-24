@@ -40,7 +40,12 @@ struct MedicationSnapshot: Codable, Identifiable, Hashable {
     }
 
     func daysSinceReceived(at referenceDate: Date) -> Int {
-        Calendar.current.dateComponents([.day], from: receivedDate, to: referenceDate).day ?? 0
+        let calendar = Calendar.current
+        return calendar.dateComponents(
+            [.day],
+            from: calendar.startOfDay(for: receivedDate),
+            to: calendar.startOfDay(for: referenceDate)
+        ).day ?? 0
     }
 
     func consumedTablets(at referenceDate: Date) -> Double {
