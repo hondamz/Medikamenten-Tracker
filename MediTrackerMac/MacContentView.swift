@@ -1,98 +1,98 @@
+import Combine
 import SwiftUI
 import SwiftData
 
+enum MacSelection: Hashable {
+    case overview
+    case medication(PersistentIdentifier)
+}
+
 struct MacContentView: View {
     @Query(sort: \Medication.name) private var medications: [Medication]
-    @State private var selectedMedication: Medication?
+    @State private var selection: MacSelection? = .overview
+    @State private var searchText = ""
+    @State private var today = Date()
 
     var body: some View {
         NavigationSplitView {
-            List(sortedMedications, selection: $selectedMedication) { med in
-                MacMedicationRow(medication: med)
-                    .tag(med)
+            List(selection: $selection) {
+                if searchText.isEmpty {
+                    Label("Übersicht", systemImage: "square.grid.2x2")
+                        .tag(MacSelection.overview)
+                }
+                group("Bald leer", filtered.regularByUrgency.filter { $0.remainingDays < 14 })
+                group("Ausreichend", filtered.regularByUrgency.filter { $0.remainingDays >= 14 })
+                group("Bei Bedarf", filtered.filter(\.isOnDemand))
             }
-            .navigationTitle("Medikamente")
+            .searchable(text: $searchText, placement: .sidebar, prompt: "Suchen")
+            .overlay {
+                if !searchText.isEmpty && filtered.isEmpty {
+                    ContentUnavailableView.search(text: searchText)
+                }
+            }
             .safeAreaInset(edge: .bottom) {
                 Text("Version \(AppVersion.displayText)")
                     .font(.caption)
-                    .foregroundColor(.secondary)
+                    .foregroundStyle(.secondary)
                     .padding(8)
             }
-            .overlay {
-                if medications.isEmpty {
-                    ContentUnavailableView {
-                        Label("Keine Medikamente", systemImage: "pills.fill")
-                    } description: {
-                        Text("Erfasse Medikamente auf deinem iPhone oder iPad.")
-                    }
-                }
-            }
+            .navigationSplitViewColumnWidth(min: 260, ideal: 280, max: 380)
         } detail: {
             if let medication = selectedMedication {
-                MacDetailView(medication: medication)
+                MacDetailView(medication: medication, today: today)
             } else {
-                ContentUnavailableView {
-                    Label("Medikament auswaehlen", systemImage: "hand.point.left.fill")
-                } description: {
-                    Text("Waehle ein Medikament aus der Liste.")
+                MacOverviewView(medications: medications, today: today) { medication in
+                    searchText = ""
+                    selection = .medication(medication.persistentModelID)
                 }
             }
         }
-        .preferredColorScheme(.dark)
+        .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged).receive(on: RunLoop.main)) { _ in
+            today = Date()
+        }
     }
 
-    private var sortedMedications: [Medication] {
-        medications.sorted { med1, med2 in
-            let days1 = med1.isOnDemand ? 999 : med1.remainingDays
-            let days2 = med2.isOnDemand ? 999 : med2.remainingDays
-            return days1 < days2
+    private var filtered: [Medication] {
+        guard !searchText.isEmpty else { return medications }
+        return medications.filter { $0.name.localizedCaseInsensitiveContains(searchText) }
+    }
+
+    private var selectedMedication: Medication? {
+        guard case .medication(let id) = selection else { return nil }
+        return medications.first { $0.persistentModelID == id }
+    }
+
+    @ViewBuilder
+    private func group(_ title: String, _ items: [Medication]) -> some View {
+        if !items.isEmpty {
+            Section(title) {
+                ForEach(items) { medication in
+                    MacMedicationRow(medication: medication, today: today)
+                        .tag(MacSelection.medication(medication.persistentModelID))
+                }
+            }
         }
     }
 }
 
 struct MacMedicationRow: View {
     let medication: Medication
+    let today: Date
 
     var body: some View {
-        HStack(spacing: 12) {
-            Circle()
-                .fill(statusColor)
-                .frame(width: 10, height: 10)
-
-            VStack(alignment: .leading, spacing: 2) {
-                Text(medication.name)
-                    .font(.body)
-                    .fontWeight(.medium)
-
-                if medication.isOnDemand {
-                    Text("Bei Bedarf")
-                        .font(.caption)
-                        .foregroundColor(.secondary)
-                } else {
-                    Text("\(Int(medication.remainingTablets)) von \(medication.totalSupply) — noch \(medication.remainingDays) Tage")
-                        .font(.caption)
-                        .foregroundColor(.secondary)
-                }
-            }
-
+        HStack(spacing: 10) {
+            SupplyRing(medication: medication)
+                .frame(width: 20, height: 20)
+            Text(medication.name)
+                .lineLimit(1)
+                .help(medication.name)
             Spacer()
-
-            if !medication.isOnDemand {
-                Text("\(medication.remainingDays)d")
-                    .font(.caption)
-                    .fontWeight(.bold)
-                    .foregroundColor(statusColor)
-                    .monospacedDigit()
-            }
+            Text("\(medication.remainingDays)")
+                .foregroundStyle(medication.statusColor)
+                .fontWeight(.medium)
+                .monospacedDigit()
+                .accessibilityLabel(medication.remainingText)
         }
-        .padding(.vertical, 4)
-    }
-
-    private var statusColor: Color {
-        if medication.isOnDemand { return .blue }
-        let days = medication.remainingDays
-        if days < 7 { return .red }
-        if days < 14 { return .orange }
-        return .green
+        .padding(.vertical, 2)
     }
 }

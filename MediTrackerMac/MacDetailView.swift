@@ -1,142 +1,138 @@
 import SwiftUI
+import Charts
 
 struct MacDetailView: View {
     let medication: Medication
+    let today: Date
 
     var body: some View {
         ScrollView {
-            VStack(spacing: 32) {
-                // Header
-                HStack(spacing: 24) {
-                    ZStack {
-                        Circle()
-                            .stroke(statusColor.opacity(0.3), lineWidth: 8)
-                            .frame(width: 120, height: 120)
-                        Circle()
-                            .trim(from: 0, to: progressFraction)
-                            .stroke(statusColor, style: StrokeStyle(lineWidth: 8, lineCap: .round))
-                            .frame(width: 120, height: 120)
-                            .rotationEffect(.degrees(-90))
-
-                        VStack(spacing: 2) {
-                            if medication.isOnDemand {
-                                Image(systemName: "hand.tap.fill")
-                                    .font(.title2)
-                                    .foregroundColor(statusColor)
-                            } else {
-                                Text("\(medication.remainingDays)")
-                                    .font(.system(size: 32, weight: .bold))
-                                    .foregroundColor(statusColor)
-                                Text("Tage")
-                                    .font(.caption2)
-                                    .foregroundColor(.secondary)
-                            }
-                        }
-                    }
-
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(medication.name)
-                            .font(.largeTitle)
-                            .fontWeight(.bold)
-
-                        if medication.isOnDemand {
-                            Text("Bei Bedarf")
-                                .font(.subheadline)
-                                .foregroundColor(.secondary)
-                        } else {
-                            Text("\(Int(medication.remainingTablets)) von \(medication.totalSupply) Tabletten verbleibend")
-                                .font(.subheadline)
-                                .foregroundColor(.secondary)
-                        }
-                    }
-
-                    Spacer()
+            VStack(alignment: .leading, spacing: 16) {
+                header
+                if !medication.isOnDemand && medication.dailyConsumption > 0 {
+                    supplyChart
                 }
-
-                Divider()
-
-                // Details Grid
-                LazyVGrid(columns: [
-                    GridItem(.flexible()),
-                    GridItem(.flexible())
-                ], spacing: 20) {
-                    MacInfoCard(icon: "pills.fill", label: "Packungsgroesse", value: "\(medication.packageSize) Tabletten")
-
-                    if medication.bonusTablets > 0 {
-                        MacInfoCard(icon: "plus.square.fill", label: "Nachschub", value: "+\(medication.bonusTablets) Tabletten")
-                    }
-
-                    if !medication.isOnDemand {
-                        MacInfoCard(icon: "clock.fill", label: "Tagesdosis", value: dosageText)
-                        MacInfoCard(icon: "pills.circle", label: "Verbleibend", value: "\(Int(medication.remainingTablets)) Tabletten")
-                        MacInfoCard(icon: "calendar", label: "Erhalten am", value: formattedDate(medication.receivedDate))
-
-                        if medication.remainingDays > 0 {
-                            let endDate = Calendar.current.date(byAdding: .day, value: medication.remainingDays, to: Date()) ?? Date()
-                            MacInfoCard(icon: "calendar.badge.exclamationmark", label: "Reicht bis", value: formattedDate(endDate))
-                        }
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 170), spacing: 12)], spacing: 12) {
+                    MacMetric(label: "Vorrat", value: "\(Int(medication.remainingTablets)) von \(medication.totalSupply)")
+                    if medication.isOnDemand {
+                        MacMetric(label: "Genommen", value: "\(medication.manualConsumption)")
                     } else {
-                        MacInfoCard(icon: "hand.tap.fill", label: "Genommen", value: "\(medication.manualConsumption) Tabletten")
+                        MacMetric(label: "Tagesdosis", value: medication.dailyConsumption.formatted(.number.locale(Locale(identifier: "de_DE"))))
+                        MacMetric(label: "Einnahme", value: medication.intakeTimes.displayText)
                     }
-
-                    MacInfoCard(icon: "sunrise.fill", label: "Einnahmezeit", value: medication.intakeTimes.label)
+                    MacMetric(label: "Packungsgröße", value: "\(medication.packageSize)")
+                    if medication.bonusTablets > 0 {
+                        MacMetric(label: "Nachschub", value: "+\(medication.bonusTablets)")
+                    }
+                    MacMetric(label: "Erhalten am", value: dateText(medication.receivedDate))
                 }
             }
-            .padding(32)
+            .padding(24)
+            .frame(maxWidth: 900)
+            .frame(maxWidth: .infinity)
         }
         .navigationTitle(medication.name)
     }
 
-    private func formattedDate(_ date: Date) -> String {
-        let formatter = DateFormatter()
-        formatter.dateStyle = .long
-        formatter.locale = Locale(identifier: "de_DE")
-        return formatter.string(from: date)
-    }
-
-    private var dosageText: String {
-        if medication.dailyDosage == Double(Int(medication.dailyDosage)) {
-            return "\(Int(medication.dailyDosage))x taeglich"
-        }
-        return String(format: "%.1fx taeglich", medication.dailyDosage)
-    }
-
-    private var progressFraction: Double {
-        guard medication.totalSupply > 0 else { return 0 }
-        return min(1, max(0, medication.remainingTablets / Double(medication.totalSupply)))
-    }
-
-    private var statusColor: Color {
-        if medication.isOnDemand { return .blue }
-        let days = medication.remainingDays
-        if days < 7 { return .red }
-        if days < 14 { return .orange }
-        return .green
-    }
-}
-
-struct MacInfoCard: View {
-    let icon: String
-    let label: String
-    let value: String
-
-    var body: some View {
-        HStack(spacing: 12) {
-            Image(systemName: icon)
-                .foregroundColor(.blue)
-                .frame(width: 24)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(label)
-                    .font(.caption)
-                    .foregroundColor(.secondary)
-                Text(value)
-                    .font(.body)
-                    .fontWeight(.medium)
+    private var header: some View {
+        HStack(spacing: 22) {
+            ZStack {
+                SupplyRing(medication: medication, lineWidth: 10)
+                VStack(spacing: 0) {
+                    Text("\(medication.remainingDays)")
+                        .font(.system(size: 32, weight: .semibold, design: .rounded))
+                        .monospacedDigit()
+                    Text(medication.isOnDemand ? "übrig" : (medication.remainingDays == 1 ? "Tag" : "Tage"))
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+                }
             }
-            Spacer()
+            .frame(width: 116, height: 116)
+
+            VStack(alignment: .leading, spacing: 6) {
+                Text(medication.name)
+                    .font(.largeTitle.bold())
+                Text(statusText)
+                    .font(.title3)
+                    .foregroundStyle(medication.statusColor)
+            }
         }
-        .padding(12)
-        .background(.ultraThinMaterial)
-        .clipShape(RoundedRectangle(cornerRadius: 8))
+    }
+
+    private var statusText: String {
+        if medication.isOnDemand { return "Bei Bedarf" }
+        return medication.remainingDays > 0 ? "Reicht bis \(dateText(medication.depletionDate))" : "Aufgebraucht"
+    }
+
+    private var supplyChart: some View {
+        MacCard {
+            VStack(alignment: .leading, spacing: 12) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Vorratsverlauf")
+                        .font(.headline)
+                    Text("Berechnet aus Vorrat und Tagesdosis")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+                Chart {
+                    ForEach(pastPoints) { point in
+                        LineMark(x: .value("Datum", point.date), y: .value("Tabletten", point.tablets), series: .value("Reihe", "Bisher"))
+                            .foregroundStyle(Color.accentColor)
+                            .lineStyle(StrokeStyle(lineWidth: 2.5))
+                    }
+                    if medication.remainingDays > 0 {
+                        ForEach(forecastPoints) { point in
+                            LineMark(x: .value("Datum", point.date), y: .value("Tabletten", point.tablets), series: .value("Reihe", "Prognose"))
+                                .foregroundStyle(medication.statusColor)
+                                .lineStyle(StrokeStyle(lineWidth: 2.5, dash: [5, 4]))
+                        }
+                    }
+                    PointMark(x: .value("Datum", startOfToday), y: .value("Tabletten", medication.remainingTablets))
+                        .foregroundStyle(medication.statusColor)
+                        .symbolSize(80)
+                        .annotation(position: .top) {
+                            Text("Heute").font(.caption).foregroundStyle(.secondary)
+                        }
+                }
+                .chartYScale(domain: 0...Double(max(1, medication.totalSupply)))
+                .environment(\.locale, Locale(identifier: "de_DE"))
+                .frame(height: 200)
+            }
+        }
+    }
+
+    private struct SupplyPoint: Identifiable {
+        let date: Date
+        let tablets: Double
+        var id: Date { date }
+    }
+
+    private var startOfToday: Date { Calendar.current.startOfDay(for: today) }
+
+    private var pastPoints: [SupplyPoint] {
+        let received = Calendar.current.startOfDay(for: medication.receivedDate)
+        guard received < startOfToday else { return [] }
+
+        let start = SupplyPoint(date: received, tablets: Double(medication.totalSupply))
+        let now = SupplyPoint(date: startOfToday, tablets: medication.remainingTablets)
+        guard medication.remainingTablets == 0 else { return [start, now] }
+
+        let supply = max(0, Double(medication.totalSupply - medication.manualConsumption))
+        let daysUntilEmpty = Int((supply / medication.dailyConsumption).rounded(.up))
+        guard daysUntilEmpty > 0,
+              let empty = Calendar.current.date(byAdding: .day, value: daysUntilEmpty, to: received),
+              empty < startOfToday else { return [start, now] }
+        return [start, SupplyPoint(date: empty, tablets: 0), now]
+    }
+
+    private var forecastPoints: [SupplyPoint] {
+        [
+            SupplyPoint(date: startOfToday, tablets: medication.remainingTablets),
+            SupplyPoint(date: Calendar.current.startOfDay(for: medication.depletionDate), tablets: 0)
+        ]
+    }
+
+    private func dateText(_ date: Date) -> String {
+        date.formatted(.dateTime.day(.twoDigits).month(.twoDigits).year().locale(Locale(identifier: "de_DE")))
     }
 }
