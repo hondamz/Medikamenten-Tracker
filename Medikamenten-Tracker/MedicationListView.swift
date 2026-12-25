@@ -6,10 +6,6 @@ struct MedicationListView: View {
     @Environment(\.scenePhase) private var scenePhase
     @State private var day = Calendar.current.startOfDay(for: Date())
 
-    private var sortedMedications: [Medication] {
-        medications.sorted { $0.remainingDays < $1.remainingDays }
-    }
-
     var body: some View {
         Group {
             if medications.isEmpty {
@@ -25,12 +21,8 @@ struct MedicationListView: View {
             } else {
                 ScrollView {
                     LazyVStack(spacing: 12) {
-                        ForEach(sortedMedications) { medication in
-                            NavigationLink(value: medication.persistentModelID) {
-                                MedicationStatusCard(medication: medication)
-                            }
-                            .buttonStyle(.plain)
-                        }
+                        section("Regelmäßige Einnahme", "calendar.badge.clock", AppTheme.accent, medications.regularByUrgency)
+                        section("Bei Bedarf", "hand.tap.fill", AppTheme.warning, medications.onDemandByName)
                     }
                     .padding()
                 }
@@ -41,6 +33,25 @@ struct MedicationListView: View {
         .onAppear(perform: updateDay)
         .onChange(of: scenePhase) {
             if scenePhase == .active { updateDay() }
+        }
+    }
+
+    @ViewBuilder
+    private func section(_ title: String, _ icon: String, _ color: Color, _ items: [Medication]) -> some View {
+        if !items.isEmpty {
+            Section {
+                ForEach(items) { medication in
+                    NavigationLink(value: medication.persistentModelID) {
+                        MedicationStatusCard(medication: medication)
+                    }
+                    .buttonStyle(.plain)
+                }
+            } header: {
+                MedicationSectionHeader(title: title, systemImage: icon, color: color, count: items.count)
+                    .padding(.bottom, 4)
+            } footer: {
+                Color.clear.frame(height: 20)
+            }
         }
     }
 

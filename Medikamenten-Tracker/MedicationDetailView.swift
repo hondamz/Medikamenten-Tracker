@@ -48,6 +48,8 @@ struct MedicationDetailView: View {
                     card { SupplyChart(medication: medication, today: today) }
                 }
 
+                card { MedicationLinksView(medication: medication) }
+
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: sizeClass == .regular ? 220 : 150), spacing: 12)], spacing: 12) {
                     metric("Vorrat", "\(Int(medication.remainingTablets)) von \(medication.totalSupply)")
                     if !medication.isOnDemand {

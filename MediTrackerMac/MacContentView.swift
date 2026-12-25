@@ -22,7 +22,7 @@ struct MacContentView: View {
                 }
                 group("Bald leer", filtered.regularByUrgency.filter { $0.remainingDays < 14 })
                 group("Ausreichend", filtered.regularByUrgency.filter { $0.remainingDays >= 14 })
-                group("Bei Bedarf", filtered.filter(\.isOnDemand))
+                group("Bei Bedarf", filtered.onDemandByName)
             }
             .searchable(text: $searchText, placement: .sidebar, prompt: "Suchen")
             .overlay {

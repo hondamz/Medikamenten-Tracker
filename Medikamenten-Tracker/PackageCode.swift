@@ -19,9 +19,15 @@ nonisolated struct PackageCode: Equatable {
         self.expiry = expiry
     }
 
+    /// Liest die gedruckte Zeile unter dem Strichcode, z.B. "PZN-19378600". Lesefehler fängt die Prüfziffer ab.
+    init?(printed line: String) {
+        guard let range = line.range(of: "PZN[^0-9A-Z]{0,4}([0-9] ?){8}(?![0-9])", options: [.regularExpression, .caseInsensitive]) else { return nil }
+        self.init(pzn: String(line[range]))
+    }
+
     /// Liest den Rohtext eines gescannten Codes.
     init?(payload: String) {
-        let separators = CharacterSet(charactersIn: "\u{1D}\u{1E}\u{04}")
+        let separators = CharacterSet(charactersIn: "\u{1D}\u{1E}\u{04}*")
         var text = payload.trimmingCharacters(in: separators.union(.whitespacesAndNewlines))
         if text.hasPrefix("]d2") { text = String(text.dropFirst(3)).trimmingCharacters(in: separators) }
 
@@ -32,6 +38,11 @@ nonisolated struct PackageCode: Equatable {
         // PZN-Strichcode (Code 39): "-12345678"
         if text.hasPrefix("-") || text.uppercased().hasPrefix("PZN") {
             guard let code = PackageCode(pzn: text) else { return nil }
+            self = code
+            return
+        }
+        // Manche Leser lassen das Minus weg.
+        if text.count == 8, text.allSatisfy(\.isNumber), let code = PackageCode(pzn: text) {
             self = code
             return
         }
@@ -135,6 +146,54 @@ nonisolated struct PackageCode: Equatable {
 }
 
 /// Vorschläge aus dem gelesenen Aufdruck. Der Nutzer bestätigt sie immer.
+/// Was bisher von der Packung gelesen wurde. Beginnt von vorn, sobald eine andere Packung im Bild ist.
+nonisolated struct PackageScanState {
+    var code: PackageCode?
+    var lines: [PackageTextParser.Line] = []
+
+    /// `knownName` liefert das Medikament, dem eine Nummer bereits zugeordnet ist.
+    mutating func update(codes: [PackageCode], lines new: [PackageTextParser.Line], knownName: (String) -> String?) {
+        if codes.isEmpty, showsOtherMedication(new, knownName: knownName) {
+            code = nil
+            lines = []
+        }
+        if let next = nextCode(from: codes) {
+            if let code, code.id != next.id { lines = [] }
+            code = next
+        }
+        for line in new {
+            if let index = lines.firstIndex(where: { $0.text == line.text }) {
+                if lines[index].height < line.height { lines[index] = line }
+            } else {
+                lines.append(line)
+            }
+        }
+        lines = Array(lines.suffix(80))
+    }
+
+    private func nextCode(from codes: [PackageCode]) -> PackageCode? {
+        if let code {
+            // Data Matrix mit Seriennummer geht vor, auch wenn es eine weitere Packung derselben PZN ist.
+            let same = codes.filter { $0.id == code.id }
+            if let better = same.first(where: { $0.serial != nil }) { return better }
+            if !same.isEmpty { return code }
+        }
+        let pzns = codes.filter { $0.id.hasPrefix("PZN") }
+        if let pzn = pzns.first(where: { $0.serial != nil }) ?? pzns.first { return pzn }
+        // Eine EAN steht oft zusätzlich auf der Packung und ersetzt keine PZN.
+        return code?.id.hasPrefix("PZN") == true ? nil : codes.first
+    }
+
+    /// Verglichen wird der Zweck, denn Kombipräparate zeigen je nach Seite verschiedene Wirkstoffe.
+    private func showsOtherMedication(_ new: [PackageTextParser.Line], knownName: (String) -> String?) -> Bool {
+        let lookup = PurposeLookup.shared
+        guard let seen = lookup.match(in: new.map(\.text)) else { return false }
+        let known = code.flatMap { knownName($0.id) }.flatMap { lookup.match(in: [$0]) }
+        guard let current = known ?? lookup.match(in: lines.map(\.text)) else { return false }
+        return Set(seen.keywords).isDisjoint(with: current.keywords)
+    }
+}
+
 nonisolated enum PackageTextParser {
     struct Line: Hashable {
         let text: String

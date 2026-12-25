@@ -39,7 +39,7 @@ struct ReportView: View {
     @AppStorage("defaultReportPath") private var defaultReportPath: String = ""
 
     private var sortedMedications: [Medication] {
-        medications.sorted { $0.remainingDays < $1.remainingDays }
+        medications.regularByUrgency + medications.onDemandByName
     }
 
     private var dateFormatter: DateFormatter {

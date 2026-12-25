@@ -18,11 +18,8 @@ struct WatchContentView: View {
                 }
             } else {
                 List {
-                    ForEach(sortedMedications) { med in
-                        NavigationLink(destination: WatchDetailView(medication: med)) {
-                            WatchMedicationRow(medication: med)
-                        }
-                    }
+                    section("Regelmäßig", "calendar.badge.clock", .cyan, medications.regularByUrgency)
+                    section("Bei Bedarf", "hand.tap.fill", .orange, medications.onDemandByName)
                     versionLabel
                         .frame(maxWidth: .infinity)
                         .listRowBackground(Color.clear)
@@ -38,8 +35,27 @@ struct WatchContentView: View {
             .foregroundStyle(.secondary)
     }
 
-    private var sortedMedications: [Medication] {
-        medications.sorted { $0.remainingDays < $1.remainingDays }
+    @ViewBuilder
+    private func section(_ title: String, _ icon: String, _ color: Color, _ items: [Medication]) -> some View {
+        if !items.isEmpty {
+            Section {
+                ForEach(items) { med in
+                    NavigationLink(destination: WatchDetailView(medication: med)) {
+                        WatchMedicationRow(medication: med)
+                    }
+                }
+            } header: {
+                VStack(alignment: .leading, spacing: 4) {
+                    Label(title, systemImage: icon)
+                        .font(.headline)
+                        .foregroundStyle(color)
+                    Capsule()
+                        .fill(color.opacity(0.6))
+                        .frame(height: 2)
+                }
+                .padding(.bottom, 4)
+            }
+        }
     }
 }
 

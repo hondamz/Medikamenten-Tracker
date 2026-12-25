@@ -9,8 +9,7 @@ struct PackageScanView: View {
     @Environment(\.dismiss) private var dismiss
     @Query(sort: \Medication.name) private var medications: [Medication]
 
-    @State private var code: PackageCode?
-    @State private var lines: [PackageTextParser.Line] = []
+    @State private var scan = PackageScanState()
     @State private var isCameraReady: Bool?
     @State private var manualPZN = ""
     @State private var showInvalidPZN = false
@@ -32,8 +31,8 @@ struct PackageScanView: View {
                 }
             }
             .navigationDestination(isPresented: $showConfirm) {
-                if let code {
-                    PackageConfirmView(code: code, lines: lines) { dismiss() }
+                if let code = scan.code {
+                    PackageConfirmView(code: code, lines: scan.lines) { dismiss() }
                 }
             }
         }
@@ -44,7 +43,7 @@ struct PackageScanView: View {
             Button("Abbrechen", role: .cancel) {}
             Button("Übernehmen") {
                 if let entered = PackageCode(pzn: manualPZN) {
-                    code = entered
+                    if scan.code?.id != entered.id { scan = PackageScanState(code: entered) }
                     showConfirm = true
                 } else {
                     showInvalidPZN = true
@@ -62,7 +61,8 @@ struct PackageScanView: View {
     @ViewBuilder
     private var camera: some View {
         if isCameraReady == true {
-            PackageScanner(isActive: !showConfirm, onCode: receive, onText: collect)
+            PackageScanner(isActive: !showConfirm, onFrame: receive)
+                .sensoryFeedback(.success, trigger: scan.code?.id) { _, new in new != nil }
         } else {
             ContentUnavailableView {
                 Label(isCameraReady == nil ? "Kamera wird gestartet" : "Kamera nicht verfügbar", systemImage: "camera")
@@ -76,7 +76,7 @@ struct PackageScanView: View {
 
     private var panel: some View {
         VStack(alignment: .leading, spacing: 12) {
-            if let code {
+            if let code = scan.code {
                 Label(code.displayText, systemImage: "checkmark.circle.fill")
                     .font(.headline)
                     .foregroundStyle(AppTheme.success)
@@ -84,7 +84,7 @@ struct PackageScanView: View {
                     Label(known.name, systemImage: known.unit.icon)
                         .font(.title3.bold())
                         .foregroundStyle(AppTheme.textPrimary)
-                } else if let name = PackageTextParser.name(in: lines) {
+                } else if let name = PackageTextParser.name(in: scan.lines) {
                     Label("Erkannt: \(name)", systemImage: "text.viewfinder")
                         .font(.headline)
                         .foregroundStyle(AppTheme.textPrimary)
@@ -92,11 +92,15 @@ struct PackageScanView: View {
                 Text(hint(for: code))
                     .font(.subheadline)
                     .foregroundStyle(AppTheme.textSecondary)
-                Button("Weiter") { showConfirm = true }
-                    .buttonStyle(.borderedProminent)
-                    .frame(maxWidth: .infinity)
+                HStack {
+                    Button("Neu scannen") { scan = PackageScanState() }
+                        .buttonStyle(.bordered)
+                    Spacer()
+                    Button("Weiter") { showConfirm = true }
+                        .buttonStyle(.borderedProminent)
+                }
             } else {
-                Text("Halte den quadratischen Code auf der Packung in die Kamera.")
+                Text("Halte den quadratischen Code oder die PZN auf der Packung in die Kamera.")
                     .font(.subheadline)
                     .foregroundStyle(AppTheme.textSecondary)
             }
@@ -116,11 +120,9 @@ struct PackageScanView: View {
         .background(AppTheme.cardBackground)
     }
 
-    private func receive(_ scanned: PackageCode) {
-        // Ein Code mit Verfalldatum und Seriennummer ersetzt einen einfachen Strichcode, nie umgekehrt.
-        if let code, code.id == scanned.id || scanned.id.hasPrefix("EAN"), code.serial != nil || scanned.serial == nil { return }
+    private func receive(_ codes: [PackageCode], _ lines: [PackageTextParser.Line]) {
         guard !showConfirm else { return }
-        code = scanned
+        scan.update(codes: codes, lines: lines) { medications.linked(to: $0)?.name }
     }
 
     private func hint(for code: PackageCode) -> String {
@@ -133,19 +135,6 @@ struct PackageScanView: View {
         return code.serial == nil
             ? "Halte noch den quadratischen Code in die Kamera, damit das Verfalldatum übernommen wird, oder tippe auf Weiter."
             : "Stimmt das Medikament? Dann tippe auf Weiter. Ändern kannst du es im nächsten Schritt."
-    }
-
-    /// Sammelt den Aufdruck über mehrere Seiten der Packung.
-    private func collect(_ new: [PackageTextParser.Line]) {
-        guard !showConfirm else { return }
-        for line in new {
-            if let index = lines.firstIndex(where: { $0.text == line.text }) {
-                if lines[index].height < line.height { lines[index] = line }
-            } else {
-                lines.append(line)
-            }
-        }
-        lines = Array(lines.suffix(80))
     }
 }
 
@@ -447,8 +436,8 @@ struct PackageConfirmView: View {
 
 private struct PackageScanner: UIViewControllerRepresentable {
     let isActive: Bool
-    let onCode: (PackageCode) -> Void
-    let onText: ([PackageTextParser.Line]) -> Void
+    /// Alles, was gerade im Bild zu lesen ist
+    let onFrame: ([PackageCode], [PackageTextParser.Line]) -> Void
 
     func makeCoordinator() -> Coordinator { Coordinator(self) }
 
@@ -457,6 +446,7 @@ private struct PackageScanner: UIViewControllerRepresentable {
             recognizedDataTypes: [.barcode(symbologies: [.dataMatrix, .code39, .ean13]), .text(languages: ["de-DE"])],
             qualityLevel: .accurate,
             recognizesMultipleItems: true,
+            isGuidanceEnabled: false,
             isHighlightingEnabled: true
         )
         controller.delegate = context.coordinator
@@ -490,11 +480,12 @@ private struct PackageScanner: UIViewControllerRepresentable {
         }
 
         private func handle(_ items: [RecognizedItem]) {
+            var codes: [PackageCode] = []
             var lines: [PackageTextParser.Line] = []
             for item in items {
                 switch item {
                 case .barcode(let barcode):
-                    if let code = barcode.payloadStringValue.flatMap(PackageCode.init(payload:)) { parent.onCode(code) }
+                    if let code = barcode.payloadStringValue.flatMap(PackageCode.init(payload:)) { codes.append(code) }
                 case .text(let text):
                     let parts = text.transcript.split(separator: "\n").map(String.init)
                     let height = abs(item.bounds.bottomLeft.y - item.bounds.topLeft.y) / Double(max(1, parts.count))
@@ -503,7 +494,8 @@ private struct PackageScanner: UIViewControllerRepresentable {
                     break
                 }
             }
-            if !lines.isEmpty { parent.onText(lines) }
+            codes += lines.compactMap { PackageCode(printed: $0.text) }
+            if !codes.isEmpty || !lines.isEmpty { parent.onFrame(codes, lines) }
         }
     }
 }

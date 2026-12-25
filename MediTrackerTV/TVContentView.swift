@@ -27,12 +27,8 @@ struct TVContentView: View {
                             GridItem(.flexible(), spacing: 40),
                             GridItem(.flexible(), spacing: 40)
                         ], spacing: 40) {
-                            ForEach(sortedMedications) { med in
-                                NavigationLink(value: med.persistentModelID) {
-                                    TVMedicationCard(medication: med)
-                                }
-                                .buttonStyle(.card)
-                            }
+                            section("Regelmäßige Einnahme", "calendar.badge.clock", .cyan, medications.regularByUrgency)
+                            section("Bei Bedarf", "hand.tap.fill", .orange, medications.onDemandByName)
                         }
                         .padding(60)
 
@@ -51,11 +47,19 @@ struct TVContentView: View {
             .foregroundColor(.secondary)
     }
 
-    private var sortedMedications: [Medication] {
-        medications.sorted { med1, med2 in
-            let days1 = med1.isOnDemand ? 999 : med1.remainingDays
-            let days2 = med2.isOnDemand ? 999 : med2.remainingDays
-            return days1 < days2
+    @ViewBuilder
+    private func section(_ title: String, _ icon: String, _ color: Color, _ items: [Medication]) -> some View {
+        if !items.isEmpty {
+            Section {
+                ForEach(items) { med in
+                    NavigationLink(value: med.persistentModelID) {
+                        TVMedicationCard(medication: med)
+                    }
+                    .buttonStyle(.card)
+                }
+            } header: {
+                MedicationSectionHeader(title: title, systemImage: icon, color: color, count: items.count)
+            }
         }
     }
 }

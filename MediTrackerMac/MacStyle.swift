@@ -1,12 +1,5 @@
 import SwiftUI
 
-extension Collection where Element == Medication {
-    var regularByUrgency: [Medication] {
-        filter { !$0.isOnDemand }.sorted {
-            ($0.remainingDays, $0.name) < ($1.remainingDays, $1.name)
-        }
-    }
-}
 
 struct MacCard<Content: View>: View {
     @ViewBuilder let content: Content

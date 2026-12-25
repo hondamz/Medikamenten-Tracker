@@ -19,7 +19,7 @@ enum ReportExporter {
     // MARK: - Text Report
 
     static func generateTextReport(from medications: [Medication]) -> String {
-        let sorted = medications.sorted { $0.remainingDays < $1.remainingDays }
+        let sorted = medications.regularByUrgency + medications.onDemandByName
         let date = dateFormatter.string(from: Date())
 
         var lines: [String] = []
@@ -79,7 +79,7 @@ enum ReportExporter {
     // MARK: - CSV Report
 
     static func generateCSVReport(from medications: [Medication]) -> String {
-        let sorted = medications.sorted { $0.remainingDays < $1.remainingDays }
+        let sorted = medications.regularByUrgency + medications.onDemandByName
 
         var lines: [String] = []
         lines.append("Name;Typ;Packungsgröße;Erhalten am;Pro Einnahme;Einnahmen/Tag;Tagesverbrauch;Einnahmezeit;Verfügbar;Reicht bis;Verbleibende Tage")
@@ -102,7 +102,7 @@ enum ReportExporter {
     // MARK: - PDF Report
 
     static func generatePDFReport(from medications: [Medication]) -> Data {
-        let sorted = medications.sorted { $0.remainingDays < $1.remainingDays }
+        let sorted = medications.regularByUrgency + medications.onDemandByName
         let date = dateFormatter.string(from: Date())
 
         let pageWidth: CGFloat = 595.0  // A4

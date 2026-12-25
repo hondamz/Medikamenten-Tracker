@@ -36,6 +36,9 @@ struct TVDetailView: View {
                 metrics(medication)
                     .frame(maxWidth: medication.isOnDemand ? .infinity : 760)
             }
+            MedicationLinksView(medication: medication)
+                .padding(24)
+                .background(.regularMaterial, in: .rect(cornerRadius: 24))
             Spacer(minLength: 0)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)

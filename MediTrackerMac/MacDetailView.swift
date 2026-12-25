@@ -11,6 +11,7 @@ struct MacDetailView: View {
                 if !medication.isOnDemand && medication.dailyConsumption > 0 {
                     MacCard { SupplyChart(medication: medication, today: today) }
                 }
+                MacCard { MedicationLinksView(medication: medication) }
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 170), spacing: 12)], spacing: 12) {
                     MacMetric(label: "Vorrat", value: "\(Int(medication.remainingTablets)) von \(medication.unit.text(medication.totalSupply))")
                     if medication.isOnDemand {

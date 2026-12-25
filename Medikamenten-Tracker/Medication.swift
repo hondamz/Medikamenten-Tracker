@@ -231,3 +231,15 @@ final class Medication {
         Calendar.current.date(byAdding: .day, value: remainingDays, to: Date()) ?? Date()
     }
 }
+
+extension Collection where Element == Medication {
+    /// Regelmäßige Einnahme, das am schnellsten leere zuerst
+    var regularByUrgency: [Medication] {
+        filter { !$0.isOnDemand }.sorted { ($0.remainingDays, $0.name) < ($1.remainingDays, $1.name) }
+    }
+
+    /// Bei Bedarf nach Name, denn ohne feste Dosis gibt es keine Reichweite in Tagen.
+    var onDemandByName: [Medication] {
+        filter(\.isOnDemand).sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+    }
+}

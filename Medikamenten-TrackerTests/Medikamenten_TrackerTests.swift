@@ -147,6 +147,7 @@ struct Medikamenten_TrackerTests {
         right.add(withoutSerial)
         right.add(withoutSerial)
         #expect(right.count == 3)
+        #expect((right + [other]).codeTexts == ["1", "2"])
     }
 
     @Test func findsPurposeFromPrintedIngredient() {
@@ -158,6 +159,47 @@ struct Medikamenten_TrackerTests {
         #expect(lookup.match(in: ["Citalopram 10 mg"])?.keywords == ["Depression"])
         #expect(lookup.match(in: ["ASS 100", "Acetylsalicylsäure"])?.keywords == ["Schmerzen", "Blutverdünnung"])
         #expect(lookup.match(in: ["100 Filmtabletten", "Zum Einnehmen", "Lactose"]) == nil)
+    }
+
+    @Test func readsPrintedPZN() {
+        #expect(PackageCode(printed: "PZN-19378600")?.id == "PZN:19378600")
+        #expect(PackageCode(printed: "PZN: 1937 8600")?.id == "PZN:19378600")
+        #expect(PackageCode(printed: "PZN-19378601") == nil)
+        #expect(PackageCode(printed: "Ch.-B. 19378600") == nil)
+        #expect(PackageCode(payload: "*-19378600*")?.id == "PZN:19378600")
+        #expect(PackageCode(payload: "19378600")?.id == "PZN:19378600")
+    }
+
+    @Test func scanStartsOverForAnotherPackage() throws {
+        func line(_ text: String) -> PackageTextParser.Line { .init(text: text, height: 20) }
+        let known = { (id: String) -> String? in id == "PZN:02507447" ? "Citalopram 10mg Psych" : nil }
+        let citalopram = try #require(PackageCode(pzn: "02507447"))
+        let atorvastatin = try #require(PackageCode(printed: "PZN-19378600"))
+
+        // Andere Packung ohne sichtbare PZN: Die alte Nummer darf nicht stehen bleiben.
+        var scan = PackageScanState()
+        scan.update(codes: [citalopram], lines: [line("Citalopram AL 10 mg")], knownName: known)
+        scan.update(codes: [], lines: [line("100 Filmtabletten")], knownName: known)
+        #expect(scan.code == citalopram)
+        scan.update(codes: [], lines: [line("Atorvastatin Micro Labs")], knownName: known)
+        #expect(scan.code == nil)
+        scan.update(codes: [atorvastatin], lines: [], knownName: known)
+        #expect(scan.code == atorvastatin)
+        #expect(PackageTextParser.name(in: scan.lines) == "Atorvastatin Micro Labs")
+
+        // Direkter Wechsel per PZN verwirft den alten Aufdruck.
+        scan.update(codes: [citalopram], lines: [], knownName: known)
+        #expect(scan.code == citalopram)
+        #expect(scan.lines.isEmpty)
+
+        // Seriennummer ergänzt, zweite Packung derselben PZN ersetzt
+        let first = try #require(PackageCode(pzn: "02507447", serial: "A")), second = try #require(PackageCode(pzn: "02507447", serial: "B"))
+        scan.update(codes: [citalopram, first], lines: [], knownName: known)
+        #expect(scan.code == first)
+        scan.update(codes: [citalopram], lines: [], knownName: known)
+        #expect(scan.code == first)
+        scan.update(codes: [second], lines: [], knownName: known)
+        #expect(scan.code == second)
     }
 
     private func gtinCheck(_ digits: String) -> Int {

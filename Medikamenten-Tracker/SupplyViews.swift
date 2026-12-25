@@ -122,3 +122,65 @@ struct SupplyChart: View {
         ]
     }
 }
+
+/// Farbiger Rubrikkopf mit Trennlinie
+struct MedicationSectionHeader: View {
+    let title: String
+    let systemImage: String
+    let color: Color
+    let count: Int
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Label(title, systemImage: systemImage)
+                Spacer()
+                Text("\(count)")
+                    .monospacedDigit()
+                    .accessibilityLabel("\(count) Medikamente")
+            }
+            .font(.title3.bold())
+            .foregroundStyle(color)
+
+            Capsule()
+                .fill(color.opacity(0.6))
+                .frame(height: 2)
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isHeader)
+    }
+}
+
+/// Zeigt, welche Packungsnummern und welcher Health-Eintrag zum Medikament gehören
+struct MedicationLinksView: View {
+    let medication: Medication
+
+    var body: some View {
+        let codes = medication.packages.codeTexts
+        VStack(alignment: .leading, spacing: 12) {
+            row("PZN", icon: "barcode", color: .blue, value: codes.isEmpty ? nil : codes.joined(separator: ", "), missing: "Noch keine Packung gescannt")
+            Divider()
+            row("Apple Health", icon: "heart.fill", color: .pink, value: medication.healthName.isEmpty ? nil : medication.healthName, missing: "Nicht verknüpft")
+        }
+    }
+
+    private func row(_ title: String, icon: String, color: Color, value: String?, missing: String) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 12) {
+            Label(title, systemImage: icon)
+                .foregroundStyle(value == nil ? AnyShapeStyle(.secondary) : AnyShapeStyle(color))
+                .fixedSize()
+            Spacer()
+            Text(value ?? missing)
+                .fontWeight(value == nil ? .regular : .semibold)
+                .foregroundStyle(value == nil ? .secondary : .primary)
+                .multilineTextAlignment(.trailing)
+            if value != nil {
+                Image(systemName: "checkmark.circle.fill")
+                    .foregroundStyle(.green)
+                    .accessibilityLabel("Verknüpft")
+            }
+        }
+        .font(.subheadline)
+        .accessibilityElement(children: .combine)
+    }
+}

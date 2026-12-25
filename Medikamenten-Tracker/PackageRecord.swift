@@ -23,6 +23,14 @@ extension Array where Element == PackageRecord {
         filter { $0.code == code }.max { $0.booked < $1.booked }?.size
     }
 
+    /// Alle erfassten Nummern ohne Wiederholung, die zuletzt gebuchte zuerst
+    var codeTexts: [String] {
+        var seen = Set<String>()
+        return sorted { $0.booked > $1.booked }.map(\.code).filter { seen.insert($0).inserted }.map {
+            $0.hasPrefix("PZN:") ? String($0.dropFirst(4)) : $0.replacingOccurrences(of: ":", with: " ")
+        }
+    }
+
     func alreadyBooked(code: String, serial: String?) -> PackageRecord? {
         guard let serial else { return nil }
         return first { $0.code == code && $0.serial == serial }
