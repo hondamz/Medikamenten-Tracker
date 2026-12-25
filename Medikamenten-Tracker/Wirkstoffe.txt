@@ -1,0 +1,1160 @@
+# Wirkstoff<Tab>Stichwort. Quelle: Wikidata (CC0), ATC-Gruppen, eigene Ergänzungen
+abacavir	Virusinfektion
+abciximab	Blutverdünnung
+acarbose	Diabetes
+acebutolol	Blutdruck
+aceclidin	Grüner Star
+aceclofenac	Schmerzen
+acemetacin	Schmerzen
+acenocumarol	Blutverdünnung
+acepromazin	Psychose
+acetazolamid	Grüner Star
+acetohexamid	Diabetes
+acetylcarnitin	ADHS
+acetylcholin	Grüner Star
+acetylcystein	Husten
+acetyldihydrocodein	Husten
+acetylsalicylsaure	Schmerzen|Blutverdünnung
+aciclovir	Virusinfektion
+aclidiniumbromid	Asthma
+acrivastin	Allergie
+actrapid	Diabetes
+adenosin	Herz
+adinazolam	Angst
+adrenalin	Asthma
+agomelatin	Depression
+ajmalin	Herzrhythmus
+albiglutid	Diabetes
+alcuroniumchlorid	Muskelverspannung
+aldosteron	Entzündung
+alendronsaure	Osteoporose
+alfuzosin	Prostata
+alirocumab	Cholesterin
+aliskiren	Blutdruck
+alizaprid	Magen-Darm
+allobarbital	Schlaf
+allopurinol	Gicht
+alminoprofen	Schmerzen
+almotriptan	Migräne
+alogliptin	Diabetes
+alosetron	Magen-Darm
+aloxiprin	Blutverdünnung
+alprazolam	Angst
+alprenolol	Blutdruck
+aluminiumhydroxychlorid	Osteoporose
+aluminiumorthophosphat	Magen
+aluminiumtriacetat	Magen
+amantadin	Parkinson
+ambrisentan	Blutdruck
+ambroxol	Husten
+amikacin	Bakterielle Infektion
+amilorid	Entwässerung
+aminophenazon	Schmerzen
+aminophyllin	Asthma
+amiodaron	Herzrhythmus
+amitriptylin	Depression
+amlodipin	Blutdruck
+amobarbital	Schlaf
+amoxapin	Depression
+amoxicillin	Bakterielle Infektion
+ampicillin	Bakterielle Infektion
+amprenavir	Virusinfektion
+anidulafungin	Pilzinfektion
+aniracetam	ADHS
+antazolin	Allergie
+apixaban	Blutverdünnung
+apomorphin	Erektionsstörung|Parkinson
+apraclonidin	Grüner Star
+aprepitant	Übelkeit
+aprobarbital	Schlaf
+apronal	Schlaf
+aripiprazol	Psychose
+armodafinil	ADHS
+asenapin	Psychose
+astemizol	Allergie
+atazanavir	Virusinfektion
+atenolol	Blutdruck
+atomoxetin	ADHS
+atorvastatin	Cholesterin
+atropin	Magen-Darm
+auranofin	Schmerzen
+avanafil	Erektionsstörung
+azatadin	Allergie
+azelastin	Allergie
+azidocillin	Bakterielle Infektion
+azilsartanmedoxomil	Blutdruck
+azithromycin	Bakterielle Infektion
+azlocillin	Bakterielle Infektion
+aztreonam	Bakterielle Infektion
+bacampicillin	Bakterielle Infektion
+bacitracin	Bakterielle Infektion
+balsalazid	Darmentzündung
+bambuterol	Asthma
+barbexaclon	Epilepsie
+barbital	Schlaf
+barnidipin	Blutdruck
+beclometason	Asthma
+beclometasondipropionat	Asthma
+bedaquilin	Tuberkulose
+benazepril	Blutdruck
+bendroflumethiazid	Blutdruck
+benfluorex	Diabetes
+benorilat	Schmerzen
+benoxaprofen	Schmerzen
+benperidol	Psychose
+benproperin	Husten
+benralizumab	Asthma
+bentazepam	Angst
+benzatropin	Parkinson
+benzbromaron	Gicht
+benzoctamin	Angst
+benzydamin	Schmerzen
+benzylpenicillin	Bakterielle Infektion
+betamethason	Asthma|Entzündung
+betaxolol	Blutdruck
+bezafibrat	Cholesterin
+bilastin	Allergie
+bilobalid	Demenz
+bimatoprost	Grüner Star
+biperiden	Parkinson
+bisacodyl	Verstopfung
+bisoprolol	Blutdruck
+bivalirudin	Blutverdünnung
+boceprevir	Virusinfektion
+bornaprin	Parkinson
+bosentan	Blutdruck
+botulinumtoxin	Muskelverspannung
+bretylium	Herzrhythmus
+brexpiprazol	Psychose
+brimonidin	Grüner Star
+brinzolamid	Grüner Star
+brivaracetam	Epilepsie
+brivudin	Virusinfektion
+brodimoprim	Bakterielle Infektion
+bromazepam	Angst
+bromhexin	Husten
+bromide	Schlaf
+bromisoval	Schlaf
+bromocriptin	Parkinson
+bromperidol	Psychose
+brotizolam	Schlaf
+buclizin	Allergie
+budesonid	Asthma
+budipin	Parkinson
+bufexamac	Schmerzen
+buformin	Diabetes
+bumetanid	Entwässerung
+bupranolol	Blutdruck
+buprenorphin	Schmerzen
+bupropion	Depression
+buspiron	Angst
+butamirat	Husten
+butobarbital	Schlaf
+butorphanol	Schmerzen
+butriptylin	Depression
+butylscopolaminbromid	Magen-Darm
+cabergolin	Parkinson
+camazepam	Angst
+canagliflozin	Diabetes
+candesartan	Blutdruck
+cannabidiol	Epilepsie
+canrenon	Entwässerung
+capreomycin	Tuberkulose
+captopril	Blutdruck
+carbamazepin	Epilepsie
+carbenicillin	Bakterielle Infektion
+carbenoxolon	Magen
+carbimazol	Schilddrüse
+carbocromen	Angina pectoris
+carbromal	Schlaf
+carbutamid	Diabetes
+cariprazin	Psychose
+carisoprodol	Muskelverspannung
+carteolol	Blutdruck
+carumonam	Bakterielle Infektion
+carvedilol	Blutdruck
+cascararinde	Verstopfung
+caspofungin	Pilzinfektion
+cathin	Übergewicht
+cefacetril	Bakterielle Infektion
+cefaclor	Bakterielle Infektion
+cefadroxil	Bakterielle Infektion
+cefalexin	Bakterielle Infektion
+cefaloridin	Bakterielle Infektion
+cefalotin	Bakterielle Infektion
+cefamandol	Bakterielle Infektion
+cefapirin	Bakterielle Infektion
+cefatrizin	Bakterielle Infektion
+cefazedon	Bakterielle Infektion
+cefazolin	Bakterielle Infektion
+cefdinir	Bakterielle Infektion
+cefepim	Bakterielle Infektion
+cefetamet	Bakterielle Infektion
+cefmenoxim	Bakterielle Infektion
+cefmetazol	Bakterielle Infektion
+cefodizim	Bakterielle Infektion
+cefoperazon	Bakterielle Infektion
+cefotaxim	Bakterielle Infektion
+cefotetan	Bakterielle Infektion
+cefotiam	Bakterielle Infektion
+cefoxitin	Bakterielle Infektion
+cefpodoxim	Bakterielle Infektion
+cefradin	Bakterielle Infektion
+cefroxadin	Bakterielle Infektion
+ceftarolinfosamil	Bakterielle Infektion
+ceftazidim	Bakterielle Infektion
+ceftezol	Bakterielle Infektion
+ceftibuten	Bakterielle Infektion
+ceftizoxim	Bakterielle Infektion
+ceftriaxon	Bakterielle Infektion
+cefuroxim	Bakterielle Infektion
+celecoxib	Schmerzen
+celiprolol	Blutdruck
+centrophenoxin	ADHS
+cerivastatin	Cholesterin
+cetirizin	Allergie
+chinidin	Herzrhythmus
+chloralhydrat	Schlaf
+chloramphenicol	Bakterielle Infektion
+chlorcyclizin	Allergie
+chlordiazepoxid	Angst
+chlorothiazid	Blutdruck
+chlorphenamin	Allergie
+chlorpromazin	Psychose
+chlorpropamid	Diabetes
+chlorprothixen	Psychose
+chlorpyramin	Allergie
+chlortalidon	Blutdruck
+chlortetracyclin	Bakterielle Infektion
+chlorzoxazon	Muskelverspannung
+cholecalciferol	Vitamin-D-Mangel
+cholinsalicylat	Schmerzen
+chondroitin	Schmerzen
+ciclesonid	Asthma
+cidofovir	Virusinfektion
+cidoxepin	Depression
+cilazapril	Blutdruck
+cilostazol	Blutverdünnung
+cimetidin	Magen
+cinolazepam	Schlaf
+cinoxacin	Bakterielle Infektion
+ciprofibrat	Cholesterin
+ciprofloxacin	Bakterielle Infektion
+cisaprid	Magen-Darm
+citalopram	Depression
+clarithromycin	Bakterielle Infektion
+clemastin	Allergie
+clevidipin	Blutdruck
+clevudin	Virusinfektion
+clindamycin	Bakterielle Infektion
+clobazam	Angst
+clobutinol	Husten
+clodronat	Osteoporose
+clofazimin	Tuberkulose
+clofibrat	Cholesterin
+clomethiazol	Schlaf
+clomipramin	Depression
+clonazepam	Epilepsie
+clonidin	Blutdruck|Migräne
+clopamid	Blutdruck
+clopenthixol	Psychose
+clopidogrel	Blutverdünnung
+cloprednol	Entzündung
+clorazepat	Angst
+clotiapin	Psychose
+clotiazepam	Angst
+cloxacillin	Bakterielle Infektion
+cloxazolam	Angst
+clozapin	Psychose
+codein	Husten
+colchicin	Gicht
+colecalciferol	Vitamin-D-Mangel
+colesevelam	Cholesterin
+colestyramin	Cholesterin
+colistin	Bakterielle Infektion
+cortisol	Entzündung
+cortison	Entzündung
+cortivazol	Entzündung
+cotrimoxazol	Bakterielle Infektion
+cromoglicinsaure	Asthma
+cyamemazin	Psychose
+cyanocobalamin	Vitaminmangel
+cyclizin	Allergie
+cyclobarbital	Schlaf
+cyclobenzaprin	Muskelverspannung
+cycloserin	Tuberkulose
+cymarin	Herzschwäche
+cyproheptadin	Allergie
+dabigatran	Blutverdünnung
+dabigatranetexilat	Blutverdünnung
+daclatasvir	Virusinfektion
+dalbavancin	Bakterielle Infektion
+dalteparin	Blutverdünnung
+danaparoid	Blutverdünnung
+dantrolen	Muskelverspannung
+dapagliflozin	Diabetes|Herzschwäche
+dapiprazol	Grüner Star
+dapson	Tuberkulose
+daptomycin	Bakterielle Infektion
+darifenacin	Blase
+darunavir	Virusinfektion
+dasabuvir	Virusinfektion
+defibrotid	Blutverdünnung
+deflazacort	Entzündung
+delafloxacin	Bakterielle Infektion
+delamanid	Tuberkulose
+delapril	Blutdruck
+delavirdin	Virusinfektion
+demeclocyclin	Bakterielle Infektion
+denosumab	Osteoporose
+deserpidin	Blutdruck
+desipramin	Depression
+desloratadin	Allergie
+desogestrel	Verhütung
+desvenlafaxin	Depression
+dexamethason	Entzündung
+dexfenfluramin	Übergewicht
+dexibuprofen	Schmerzen
+dexketoprofen	Schmerzen
+dexlansoprazol	Magen
+dexmedetomidin	Schlaf
+dexmethylphenidat	ADHS
+dextroamphetamin	ADHS
+dextromethorphan	Husten
+dextromoramid	Schmerzen
+dextropropoxyphen	Schmerzen
+diacerein	Schmerzen
+diazepam	Angst
+diazoxid	Blutdruck
+dibekacin	Bakterielle Infektion
+dibenzepin	Depression
+dibunat	Husten
+diclofenac	Schmerzen
+diclofenamid	Grüner Star
+dicloxacillin	Bakterielle Infektion
+dicumarol	Blutverdünnung
+didanosin	Virusinfektion
+difenoxin	Durchfall
+diflunisal	Schmerzen
+digitoxin	Herzschwäche
+digoxin	Herzschwäche
+dihydralazin	Blutdruck
+dihydrocodein	Schmerzen
+dihydroergotamin	Migräne
+diiodtyrosin	Schilddrüse
+diisopropylfluorphosphat	Grüner Star
+diltiazem	Blutdruck
+dimenhydrinat	Übelkeit
+dimethylaminoethanol	ADHS
+dimetinden	Allergie
+diphacinon	Blutverdünnung
+diphenhydramin	Allergie
+diphenoxylat	Durchfall
+diphenylpyralin	Allergie
+dipivefrin	Grüner Star
+dipyridamol	Blutverdünnung
+dirithromycin	Bakterielle Infektion
+disopyramid	Herzrhythmus
+dixyrazin	Psychose
+docusat	Verstopfung
+dolasetron	Übelkeit
+dolutegravir	Virusinfektion
+domperidon	Magen-Darm
+donepezil	Demenz
+doravirin	Virusinfektion
+doripenem	Bakterielle Infektion
+dorzolamid	Grüner Star
+doxazosin	Blutdruck
+doxefazepam	Schlaf
+doxycyclin	Bakterielle Infektion
+doxylamin	Allergie
+dronedaron	Herzrhythmus
+droperidol	Psychose
+dropropizin	Husten
+drospirenon	Verhütung
+drotaverin	Magen-Darm
+drotrecogin	Blutverdünnung
+droxicam	Schmerzen
+dulaglutid	Diabetes
+duloxetin	Depression
+dutasterid	Prostata
+ebastin	Allergie
+edoxaban	Blutverdünnung
+efavirenz	Virusinfektion
+eibischwurzel	Husten
+eisengluconat	Eisenmangel
+eletriptan	Migräne
+elvitegravir	Virusinfektion
+empagliflozin	Diabetes|Herzschwäche
+emtricitabin	Virusinfektion
+emylcamat	Angst
+enalapril	Blutdruck
+enfuvirtid	Virusinfektion
+enoxacin	Bakterielle Infektion
+enoxaparin	Blutverdünnung
+entacapon	Parkinson
+entecavir	Virusinfektion
+eperison	Muskelverspannung
+eplerenon	Entwässerung
+eprosartan	Blutdruck
+eptifibatid	Blutverdünnung
+erenumab	Migräne
+ergotamin	Migräne
+ertapenem	Bakterielle Infektion
+erythritoltetranitrat	Angina pectoris
+escitalopram	Depression
+esmolol	Blutdruck
+esomeprazol	Magen
+estazolam	Schlaf
+eszopiclon	Schlaf
+etacrynsaure	Entwässerung
+ethambutol	Tuberkulose
+ethchlorvynol	Schlaf
+ethionamid	Tuberkulose
+ethosuximid	Epilepsie
+ethotoin	Epilepsie
+ethylbiscoumacetat	Blutverdünnung
+ethylhydroxyethylcellulose	Verstopfung
+etidronsaure	Osteoporose
+etizolam	Angst
+etodolac	Schmerzen
+etofibrat	Cholesterin
+etonogestrel	Verhütung
+etoricoxib	Schmerzen
+etozolin	Entwässerung
+etravirin	Virusinfektion
+evolocumab	Cholesterin
+exenatid	Diabetes
+ezetimib	Cholesterin
+fabomotizol	Angst
+famciclovir	Virusinfektion
+famotidin	Magen
+faropenem	Bakterielle Infektion
+favipiravir	Virusinfektion
+febuxostat	Gicht
+felbamat	Epilepsie
+felodipin	Blutdruck
+fencamfamin	ADHS
+fenetyllin	ADHS
+fenofibrat	Cholesterin
+fenoterol	Asthma
+fentanyl	Schmerzen
+fesoterodin	Blase
+fexofenadin	Allergie
+fibrinolysin	Blutverdünnung
+finasterid	Prostata
+flecainid	Herzrhythmus
+fleroxacin	Bakterielle Infektion
+flohsamenschalen	Verstopfung
+flucloxacillin	Bakterielle Infektion
+fluconazol	Pilzinfektion
+fludiazepam	Angst
+fludrocortison	Entzündung
+flufenaminsaure	Schmerzen
+fluindion	Blutverdünnung
+flumequin	Bakterielle Infektion
+flunisolid	Asthma
+flunitrazepam	Schlaf
+fluocortolon	Entzündung
+fluoxetin	Depression
+fluphenazin	Psychose
+flupirtin	Schmerzen
+flurazepam	Schlaf
+flurbiprofen	Schmerzen
+fluspirilen	Psychose
+fluticason	Asthma
+fluvastatin	Cholesterin
+fluvoxamin	Depression
+folsaure	Vitaminmangel
+fondaparinux	Blutverdünnung
+formoterol	Asthma
+fosamprenavir	Virusinfektion
+foscarnet	Virusinfektion
+fosfomycin	Bakterielle Infektion
+fosinopril	Blutdruck
+framycetin	Schnupfen
+frovatriptan	Migräne
+furosemid	Entwässerung
+fusidinsaure	Bakterielle Infektion
+gabapentin	Nervenschmerzen|Epilepsie
+galantamin	Demenz
+gallopamil	Blutdruck
+ganciclovir	Virusinfektion
+gatifloxacin	Bakterielle Infektion
+gefapixant	Husten
+gemfibrozil	Cholesterin
+gentamicin	Bakterielle Infektion
+glibenclamid	Diabetes
+glibornurid	Diabetes
+gliclazid	Diabetes
+glimepirid	Diabetes
+glipizid	Diabetes
+gliquidon	Diabetes
+glisoxepid	Diabetes
+glutethimid	Schlaf
+glycerin	Verstopfung
+glycodiazin	Diabetes
+glycopyrroniumbromid	Asthma|Magen-Darm
+granisetron	Übelkeit
+grepafloxacin	Bakterielle Infektion
+guaifenesin	Husten
+guanethidin	Blutdruck
+guanfacin	Blutdruck
+guaran	Diabetes
+halazepam	Angst
+haloperidol	Psychose
+hamatogen	Eisenmangel
+heparin	Blutverdünnung
+heptabarbital	Schlaf
+heptaminol	Angina pectoris
+hetacillin	Bakterielle Infektion
+hexamidin	Schnupfen
+hexobarbital	Schlaf
+hydralazin	Blutdruck
+hydrochlorothiazid	Blutdruck
+hydrocodon	Husten
+hydroflumethazid	Blutdruck
+hydromorphon	Schmerzen
+hydroxycobalamin	Vitaminmangel
+hyoscyamin	Magen-Darm
+ibalizumab	Virusinfektion
+ibandronsaure	Osteoporose
+ibuprofen	Schmerzen
+iclaprim	Bakterielle Infektion
+idebenon	ADHS
+idoxuridin	Virusinfektion
+iloprost	Blutverdünnung
+imidapril	Blutdruck
+imipramin	Depression
+inclisiran	Cholesterin
+indacaterol	Asthma
+indapamid	Blutdruck
+indinavir	Virusinfektion
+indometacin	Herz|Schmerzen
+indoramin	Blutdruck
+ipratropiumbromid	Asthma
+iprindol	Depression
+iproniazid	Depression
+irbesartan	Blutdruck
+isavuconazol	Pilzinfektion
+isocarboxazid	Depression
+isoniazid	Tuberkulose
+isoprenalin	Asthma
+isosorbiddinitrat	Angina pectoris
+isosorbidmononitrat	Angina pectoris
+isothipendyl	Allergie
+isradipin	Blutdruck
+itraconazol	Pilzinfektion
+ivabradin	Herz
+josamycin	Bakterielle Infektion
+kaliumcanrenoat	Entwässerung
+kaliumiodid	Husten
+kaliumperchlorat	Schilddrüse
+kaliumsalicylat	Schmerzen
+kampfer	Herz
+kanamycin	Bakterielle Infektion
+karaya	Verstopfung
+ketanserin	Blutdruck
+ketazolam	Angst
+ketobemidon	Schmerzen
+ketoconazol	Pilzinfektion
+ketorolac	Schmerzen
+ketotifen	Allergie
+kreosot	Husten
+labetalol	Blutdruck
+lacidipin	Blutdruck
+lacosamid	Epilepsie
+lactitol	Verstopfung
+lamivudin	Virusinfektion
+lamotrigin	Epilepsie
+landiolol	Blutdruck
+lansoprazol	Magen
+latanoprost	Grüner Star
+lavendelol	Angst
+leinsamen	Verstopfung
+lepirudin	Blutverdünnung
+lercanidipin	Blutdruck
+levetiracetam	Epilepsie
+levobunolol	Grüner Star
+levocabastin	Schnupfen
+levocetirizin	Allergie
+levodopa	Parkinson
+levodropropizin	Husten
+levofloxacin	Bakterielle Infektion
+levomepromazin	Psychose
+levonorgestrel	Verhütung
+levothyroxin	Schilddrüse
+lidocain	Herzrhythmus
+linagliptin	Diabetes
+lincomycin	Bakterielle Infektion
+linezolid	Bakterielle Infektion
+linopirdin	ADHS
+linsidomin	Angina pectoris
+liothyronin	Schilddrüse
+liraglutid	Diabetes
+lisdexamfetamin	ADHS
+lisinopril	Blutdruck
+lisurid	Migräne
+lithium	Psychose
+lixisenatid	Diabetes
+lofepramin	Depression
+lomefloxacin	Bakterielle Infektion
+lomitapid	Cholesterin
+lonazolac	Schmerzen
+loperamid	Durchfall
+loprazolam	Schlaf
+loratadin	Allergie
+lorazepam	Angst
+lorcaserin	Übergewicht
+lormetazepam	Schlaf
+lornoxicam	Schmerzen
+losartan	Blutdruck
+lovastatin	Cholesterin
+loxapin	Psychose
+lumiracoxib	Schmerzen
+lurasidon	Psychose
+lymecyclin	Bakterielle Infektion
+lynestrenol	Verhütung
+lysozym	Virusinfektion
+macitentan	Blutdruck
+magaldrat	Magen
+magnesiumcitrat	Magnesiummangel
+magnesiumperoxid	Magen|Verstopfung
+magnesiumsulfat	Verstopfung
+maprotilin	Depression
+maraviroc	Virusinfektion
+maribavir	Virusinfektion
+mazindol	Übergewicht
+mebeverin	Magen-Darm
+mecamylamin	Blutdruck
+meclofenaminsaure	Schmerzen
+medazepam	Angst
+medifoxamin	Depression
+medroxyprogesteron	Verhütung
+mefenaminsaure	Schmerzen
+mefrusid	Blutdruck
+melatonin	Schlaf
+melitracen	Depression
+meloxicam	Schmerzen
+melperon	Psychose
+memantin	Demenz
+mephenesin	Muskelverspannung
+mephenytoin	Epilepsie
+meprobamat	Angst
+meptazinol	Schmerzen
+mepyramin	Allergie
+meropenem	Bakterielle Infektion
+mersalyl	Blutdruck
+mesalazin	Darmentzündung
+mesuximid	Epilepsie
+metamizol	Schmerzen
+metformin	Diabetes
+methacyclin	Bakterielle Infektion
+methapyrilen	Allergie
+methaqualon	Schlaf
+methazolamid	Grüner Star
+methicillin	Bakterielle Infektion
+methisazon	Virusinfektion
+methocarbamol	Muskelverspannung
+methohexital	Schlaf
+methoxyfluran	Schmerzen
+methyclothiazid	Blutdruck
+methylcellulose	Verstopfung
+methyldigoxin	Herzschwäche
+methyldopa	Blutdruck
+methylpentynol	Schlaf
+methylphenidat	ADHS
+methylphenobarbital	Epilepsie
+methylprednisolon	Entzündung
+methylthiouracil	Schilddrüse
+methyprylon	Schlaf
+methysergid	Migräne
+metixen	Parkinson
+metoclopramid	Magen-Darm
+metolazon	Blutdruck
+metopimazin	Übelkeit
+metoprolol	Blutdruck
+metronidazol	Bakterielle Infektion
+mezlocillin	Bakterielle Infektion
+micafungin	Pilzinfektion
+midazolam	Schlaf
+miglitol	Diabetes
+mildronat	Herz
+milnacipran	Depression
+minocyclin	Bakterielle Infektion
+minoxidil	Blutdruck
+mirabegron	Blase
+mirtazapin	Depression
+misoprostol	Magen
+mivacurium	Muskelverspannung
+mizolastin	Allergie
+moclobemid	Depression
+modafinil	ADHS
+moexipril	Blutdruck
+molindon	Psychose
+molsidomin	Angina pectoris
+mometasonfuroat	Asthma
+montelukast	Asthma
+moricizin	Herzrhythmus
+moroxydin	Virusinfektion
+morphazinamid	Tuberkulose
+morphin	Schmerzen
+moxaverin	Magen-Darm
+moxifloxacin	Bakterielle Infektion
+moxonidin	Blutdruck
+mupirocin	Schnupfen
+nabilon	Übelkeit
+nabumeton	Schmerzen
+nadolol	Blutdruck
+nalbuphin	Schmerzen
+nalidixinsaure	Bakterielle Infektion
+naloxon	Verstopfung
+naphazolin	Schnupfen
+naproxen	Schmerzen
+naratriptan	Migräne
+nateglinid	Diabetes
+natriumaurothiomalat	Schmerzen
+natriumpicosulfat	Verstopfung
+natriumsalicylat	Schmerzen
+nebivolol	Blutdruck
+nedocromil	Asthma
+nefazodon	Depression
+nelfinavir	Virusinfektion
+neomycin	Bakterielle Infektion
+netilmicin	Bakterielle Infektion
+nevirapin	Virusinfektion
+niaprazin	Schlaf
+nicomorphin	Schmerzen
+nicotinsaure	Cholesterin
+nicotinylalkohol	Cholesterin
+nifedipin	Blutdruck
+nifluminsaure	Schmerzen
+nifurtoinol	Bakterielle Infektion
+nilvadipin	Blutdruck
+nimesulid	Schmerzen
+nimodipin	Blutdruck
+nitrazepam	Schlaf
+nitrendipin	Blutdruck
+nitrofurantoin	Bakterielle Infektion
+nitroglycerin	Angina pectoris
+nitropenta	Angina pectoris
+nitroprussid	Blutdruck
+nitroxolin	Bakterielle Infektion
+nomifensin	Depression
+nordazepam	Angst
+norethisteron	Verhütung
+norfloxacin	Bakterielle Infektion
+nortriptylin	Depression
+noscapin	Husten
+novaminsulfon	Schmerzen
+olanzapin	Psychose
+oleandomycin	Bakterielle Infektion
+olmesartan	Blutdruck
+olodaterol	Asthma
+olopatadin	Schnupfen
+omadacyclin	Bakterielle Infektion
+omalizumab	Asthma
+omeprazol	Magen
+ondansetron	Übelkeit
+opicapon	Parkinson
+opipramol	Depression
+orciprenalin	Asthma
+orlistat	Übergewicht
+ornidazol	Bakterielle Infektion
+orphenadrin	Muskelverspannung|Parkinson
+oseltamivir	Virusinfektion
+oxaceprol	Schmerzen
+oxacillin	Bakterielle Infektion
+oxaflozan	Depression
+oxaprozin	Schmerzen
+oxazepam	Angst
+oxcarbazepin	Epilepsie
+oxeladin	Husten
+oxiracetam	ADHS
+oxolinsaure	Bakterielle Infektion
+oxprenolol	Blutdruck
+oxycodon	Schmerzen
+oxymetazolin	Schnupfen
+oxyphenbutazon	Schmerzen
+oxytetracyclin	Bakterielle Infektion
+paliperidon	Psychose
+pamidronat	Osteoporose
+pantoprazol	Magen
+papaverin	Erektionsstörung|Magen-Darm
+paracetamol	Schmerzen
+paraffinol	Verstopfung
+paraldehyd	Schlaf
+paramethadion	Epilepsie
+paramethason	Entzündung
+paraoxon	Grüner Star
+parecoxib	Schmerzen
+pargylin	Blutdruck
+parnaparin	Blutverdünnung
+paroxetin	Depression
+pemolin	ADHS
+penbutolol	Blutdruck
+penciclovir	Virusinfektion
+penicillamin	Schmerzen
+pentazocin	Schmerzen
+pentobarbital	Schlaf
+pentoxyverin	Husten
+peramivir	Virusinfektion
+perampanel	Epilepsie
+perazin	Psychose
+pergolid	Parkinson
+perindopril	Blutdruck
+perphenazin	Psychose
+pethidin	Schmerzen
+phenacemid	Epilepsie
+phenacetin	Schmerzen
+phenazon	Schmerzen
+phenelzin	Depression
+phenformin	Diabetes
+phenibut	ADHS
+pheniramin	Allergie
+phenobarbital	Epilepsie
+phenolphthalein	Verstopfung
+phenoxymethylpenicillin	Bakterielle Infektion
+phenprocoumon	Blutverdünnung
+phensuximid	Epilepsie
+phentermin	Übergewicht
+phenylbutazon	Schmerzen
+phenytoin	Epilepsie
+phloroglucin	Magen-Darm
+phosphenytoin	Epilepsie
+physostigmin	Grüner Star
+pimavanserin	Psychose
+pimozid	Psychose
+pinazepam	Angst
+pindolol	Blutdruck
+pipamperon	Psychose
+pipazetat	Husten
+pipemidsaure	Bakterielle Infektion
+pipenzolat	Magen-Darm
+piperacillin	Bakterielle Infektion
+piracetam	ADHS
+pirenzepin	Magen
+piretanid	Entwässerung
+piribedil	Parkinson
+piritramid	Schmerzen
+piroxicam	Schmerzen
+pitavastatin	Cholesterin
+pivampicillin	Bakterielle Infektion
+pivmecillinam	Bakterielle Infektion
+pizotifen	Migräne
+pleconaril	Virusinfektion
+policosanol	Cholesterin
+polyethylenglycol	Verstopfung
+polythiazid	Blutdruck
+posaconazol	Pilzinfektion
+practolol	Blutdruck
+pramipexol	Parkinson
+pramiracetam	ADHS
+pranlukast	Asthma
+prasugrel	Blutverdünnung
+pravastatin	Cholesterin
+prazepam	Angst
+prazosin	Blutdruck
+prednisolon	Entzündung
+prednison	Entzündung
+pregabalin	Nervenschmerzen|Epilepsie
+pridinol	Muskelverspannung
+prifiniumbromid	Magen-Darm
+primidon	Epilepsie
+pristinamycin	Bakterielle Infektion
+probenecid	Gicht
+probucol	Cholesterin
+procainamid	Herzrhythmus
+prochlorperazin	Psychose
+profenamin	Parkinson
+prolintan	ADHS
+promazin	Psychose
+propacetamol	Schmerzen
+propicillin	Bakterielle Infektion
+propiverin	Blase
+propranolol	Blutdruck|Migräne
+propylthiouracil	Schilddrüse
+propyphenazon	Schmerzen
+proscillaridin	Herzschwäche
+prostacyclin	Blutverdünnung
+prothipendyl	Psychose
+protionamid	Tuberkulose
+protriptylin	Depression
+proxibarbal	Schlaf
+prucaloprid	Verstopfung
+pseudoephedrin	Schnupfen
+pyrazinamid	Tuberkulose
+pyrithyldion	Schlaf
+pyritinol	ADHS
+quazepam	Schlaf
+quetiapin	Psychose
+quinapril	Blutdruck
+quinupramin	Depression
+rabeprazol	Magen
+raltegravir	Virusinfektion
+ramelteon	Schlaf
+ramipril	Blutdruck
+ranitidin	Magen
+ranolazin	Herz
+rasagilin	Parkinson
+regadenoson	Herz
+remdesivir	Virusinfektion
+remikiren	Blutdruck
+remimazolam	Schlaf
+remoxiprid	Psychose
+repaglinid	Diabetes
+reposal	Schlaf
+reproterol	Asthma
+rescinnamin	Blutdruck
+reserpin	Blutdruck
+reslizumab	Asthma
+retigabin	Epilepsie
+reviparin	Blutverdünnung
+ribavirin	Virusinfektion
+rifabutin	Tuberkulose
+rifampicin	Tuberkulose
+rifamycine	Tuberkulose
+rifapentin	Tuberkulose
+rilpivirin	Virusinfektion
+rimantadin	Virusinfektion
+rimonabant	Übergewicht
+riociguat	Blutdruck
+risedronsaure	Osteoporose
+risperidon	Psychose
+ritonavir	Virusinfektion
+rivaroxaban	Blutverdünnung
+rivastigmin	Demenz
+rizatriptan	Migräne
+rocuronium	Muskelverspannung
+rofecoxib	Schmerzen
+roflumilast	Asthma
+rolapitant	Übelkeit
+rolitetracyclin	Bakterielle Infektion
+romosozumab	Osteoporose
+ropinirol	Parkinson
+rosoxacin	Bakterielle Infektion
+rosuvastatin	Cholesterin
+roxadustat	Blutarmut
+roxithromycin	Bakterielle Infektion
+rufinamid	Epilepsie
+rupatadin	Allergie
+safinamid	Parkinson
+salbutamol	Asthma
+salmeterol	Asthma
+saquinavir	Virusinfektion
+sarecyclin	Bakterielle Infektion
+saxagliptin	Diabetes
+secobarbital	Schlaf
+selexipag	Blutverdünnung
+semaglutid	Diabetes|Übergewicht
+sennoside	Verstopfung
+sertindol	Psychose
+sertralin	Depression
+sildenafil	Erektionsstörung
+silikone	Magen-Darm
+silodosin	Prostata
+simvastatin	Cholesterin
+sisomicin	Bakterielle Infektion
+sitafloxacin	Bakterielle Infektion
+sitagliptin	Diabetes
+sitaxentan	Blutdruck
+sofosbuvir	Virusinfektion
+sorbit	Verstopfung
+sotalol	Blutdruck
+sparfloxacin	Bakterielle Infektion
+spectinomycin	Bakterielle Infektion
+spiramycin	Bakterielle Infektion
+spironolacton	Herzschwäche|Blutdruck
+stavudin	Virusinfektion
+stiripentol	Epilepsie
+streptokinase	Blutverdünnung
+streptomycin	Bakterielle Infektion
+strontiumranelat	Osteoporose
+sucralfat	Magen
+sulbactam	Bakterielle Infektion
+sulfadiazin	Bakterielle Infektion
+sulfadimethoxin	Bakterielle Infektion
+sulfadimidin	Bakterielle Infektion
+sulfalen	Bakterielle Infektion
+sulfamerazin	Bakterielle Infektion
+sulfamethizol	Bakterielle Infektion
+sulfamethoxazol	Bakterielle Infektion
+sulfamethoxypyridazin	Bakterielle Infektion
+sulfametomidin	Bakterielle Infektion
+sulfamoxol	Bakterielle Infektion
+sulfanilamid	Bakterielle Infektion
+sulfaperin	Bakterielle Infektion
+sulfaphenazol	Bakterielle Infektion
+sulfapyridin	Bakterielle Infektion
+sulfasalazin	Darmentzündung
+sulfathiazol	Bakterielle Infektion
+sulfathioharnstoff	Bakterielle Infektion
+sulfinpyrazon	Gicht
+sulfisomidin	Bakterielle Infektion
+sulfisoxazol	Bakterielle Infektion
+sulindac	Schmerzen
+sulphamethoxydiazin	Bakterielle Infektion
+sultamicillin	Bakterielle Infektion
+sultiam	Epilepsie
+sultoprid	Psychose
+sumatriptan	Migräne
+suprofen	Schmerzen
+suvorexant	Schlaf
+suxamethonium	Muskelverspannung
+tacrin	Demenz
+tadalafil	Erektionsstörung
+tafluprost	Grüner Star
+talbutal	Schlaf
+talinolol	Blutdruck
+tamsulosin	Prostata
+tapentadol	Schmerzen
+tasimelteon	Schlaf
+tazobactam	Bakterielle Infektion
+tedizolid	Bakterielle Infektion
+tegaserod	Verstopfung
+teicoplanin	Bakterielle Infektion
+telaprevir	Virusinfektion
+telavancin	Bakterielle Infektion
+telbivudin	Virusinfektion
+telithromycin	Bakterielle Infektion
+telmisartan	Blutdruck
+temafloxacin	Bakterielle Infektion
+temazepam	Schlaf
+tenofovir	Virusinfektion
+tenofoviralafenamid	Virusinfektion
+tenoxicam	Schmerzen
+terazosin	Prostata
+terbutalin	Asthma
+terfenadin	Allergie
+terizidon	Tuberkulose
+tertatolol	Blutdruck
+tetracyclin	Bakterielle Infektion
+tetramethylolglycoluril	ADHS
+tetrazepam	Muskelverspannung
+tetryzolin	Schnupfen
+thebacon	Husten
+theobromin	Asthma|Blutdruck
+theophyllin	Asthma
+thiamazol	Schilddrüse
+thiamphenicol	Bakterielle Infektion
+thioacetazon	Tuberkulose
+thioproperazin	Psychose
+thioridazin	Psychose
+tiadenol	Cholesterin
+tiagabin	Epilepsie
+tiaprid	Psychose
+tiaprofensaure	Schmerzen
+ticagrelor	Blutverdünnung
+ticarcillin	Bakterielle Infektion
+ticlopidin	Blutverdünnung
+tienilsaure	Entwässerung
+tigecyclin	Bakterielle Infektion
+tilidin	Schmerzen
+tiludronat	Osteoporose
+timolol	Blutdruck
+tinidazol	Bakterielle Infektion
+tinzaparin	Blutverdünnung
+tiotropium	COPD
+tiotropiumbromid	Asthma
+tipranavir	Virusinfektion
+tiratricol	Schilddrüse
+tirofiban	Blutverdünnung
+tirzepatid	Diabetes
+tizanidin	Muskelverspannung
+tobramycin	Bakterielle Infektion
+tocainid	Herzrhythmus
+tolazamid	Diabetes
+tolbutamid	Diabetes
+tolcapon	Parkinson
+tolfenaminsaure	Schmerzen
+tolmetin	Schmerzen
+tolperison	Muskelverspannung
+tolterodin	Blase
+tolvaptan	Entwässerung
+topiramat	Epilepsie
+torasemid	Entwässerung
+tramadol	Schmerzen
+tramazolin	Schnupfen
+trandolapril	Blutdruck
+tranylcypromin	Depression
+trapidil	Angina pectoris
+travoprost	Grüner Star
+trazodon	Depression
+treprostinil	Blutverdünnung
+triamcinolon	Asthma|Entzündung
+triamteren	Entwässerung
+triazolam	Schlaf
+trichlormethiazid	Blutdruck
+triclofos	Schlaf
+trifluoperazin	Psychose
+trifluperidol	Psychose
+triflupromazin	Psychose
+trihexyphenidyl	Parkinson
+trilostan	Entzündung
+trimetazidin	Herz
+trimethadion	Epilepsie
+trimethoprim	Bakterielle Infektion
+trimipramin	Depression
+tripelennamin	Allergie
+triprolidin	Allergie
+tritoqualin	Allergie
+troglitazon	Diabetes
+troleandomycin	Bakterielle Infektion
+tropisetron	Übelkeit
+trovafloxacin	Bakterielle Infektion
+tryptophan	Depression
+tubocurarin	Muskelverspannung
+tulobuterol	Asthma
+tyloxapol	Husten
+ulipristalacetat	Verhütung
+umeclidiniumbromid	Asthma
+umifenovir	Virusinfektion
+urapidil	Blutdruck
+urokinase	Blutverdünnung
+urotropin	Bakterielle Infektion
+valaciclovir	Virusinfektion
+valdecoxib	Schmerzen
+valganciclovir	Virusinfektion
+valproinsaure	Epilepsie
+valpromid	Epilepsie
+valsartan	Blutdruck
+vancomycin	Bakterielle Infektion
+vardenafil	Erektionsstörung
+vecuronium	Muskelverspannung
+venlafaxin	Depression
+verapamil	Blutdruck
+vernakalant	Herzrhythmus
+vidarabin	Virusinfektion
+vigabatrin	Epilepsie
+vilanterol	Asthma
+vilazodon	Depression
+vildagliptin	Diabetes
+viloxazin	Depression
+viminol	Schmerzen
+vinbarbital	Schlaf
+vinpocetin	ADHS
+vinylbital	Schlaf
+voglibose	Diabetes
+voriconazol	Pilzinfektion
+vortioxetin	Depression
+warfarin	Blutverdünnung
+ximelagatran	Blutverdünnung
+xipamid	Blutdruck
+xylometazolin	Schnupfen
+yohimbin	Erektionsstörung
+zafirlukast	Asthma
+zalcitabin	Virusinfektion
+zaleplon	Schlaf
+zanamivir	Virusinfektion
+ziconotid	Schmerzen
+zidovudin	Virusinfektion
+zimelidin	Depression
+ziprasidon	Psychose
+zofenopril	Blutdruck
+zoledronsaure	Osteoporose
+zolmitriptan	Migräne
+zolpidem	Schlaf
+zonisamid	Epilepsie
+zopiclon	Schlaf
+zotepin	Psychose
+zuclopenthixol	Psychose

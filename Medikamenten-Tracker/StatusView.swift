@@ -26,6 +26,7 @@ struct StatusView: View {
                 }
             }
             .navigationTitle("Medikamenten-Status")
+            .navigationDestination(for: PersistentIdentifier.self) { MedicationDetailView(id: $0) }
             .preferredColorScheme(.dark)
         }
     }

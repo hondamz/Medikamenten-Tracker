@@ -21,6 +21,22 @@ class NotificationManager {
         let enabled = UserDefaults.standard.bool(forKey: "notificationsEnabled")
         guard enabled else { return }
 
+        for med in medications {
+            guard let expiry = med.nextExpiry,
+                  let notifyDate = Calendar.current.date(byAdding: .day, value: -30, to: expiry), notifyDate > Date() else { continue }
+            let content = UNMutableNotificationContent()
+            content.sound = .default
+            content.title = "Verfalldatum naht"
+            content.body = "\(med.name) verfällt in 30 Tagen."
+            var components = Calendar.current.dateComponents([.year, .month, .day], from: notifyDate)
+            components.hour = 9
+            center.add(UNNotificationRequest(
+                identifier: "expiry-\(med.name)",
+                content: content,
+                trigger: UNCalendarNotificationTrigger(dateMatching: components, repeats: false)
+            ))
+        }
+
         let thresholds = activeThresholds()
         guard !thresholds.isEmpty else { return }
 
@@ -28,7 +44,8 @@ class NotificationManager {
             .filter { !$0.isOnDemand && $0.dailyConsumption > 0 }
             .sorted { $0.remainingDays < $1.remainingDays }
 
-        let maxNotifications = 64
+        // iOS erlaubt 64, ein Teil bleibt für Verfallshinweise frei.
+        let maxNotifications = 48
         var scheduled = 0
 
         for med in regularMeds {

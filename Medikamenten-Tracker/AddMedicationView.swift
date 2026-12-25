@@ -6,6 +6,7 @@ struct AddMedicationView: View {
     @Query(sort: \Medication.name) private var medications: [Medication]
 
     @State private var showingAddSheet = false
+    @State private var showingScanner = false
     @State private var editingMedication: Medication?
     @State private var refillMedication: Medication?
 
@@ -49,6 +50,16 @@ struct AddMedicationView: View {
             .toolbar {
                 ToolbarItem(placement: .automatic) {
                     Button {
+                        showingScanner = true
+                    } label: {
+                        Image(systemName: "barcode.viewfinder")
+                            .font(.title2)
+                            .foregroundColor(AppTheme.accentLight)
+                    }
+                    .accessibilityLabel("Packung scannen")
+                }
+                ToolbarItem(placement: .automatic) {
+                    Button {
                         showingAddSheet = true
                     } label: {
                         Image(systemName: "plus.circle.fill")
@@ -56,6 +67,9 @@ struct AddMedicationView: View {
                             .foregroundColor(AppTheme.accentLight)
                     }
                 }
+            }
+            .sheet(isPresented: $showingScanner) {
+                PackageScanView()
             }
             .sheet(isPresented: $showingAddSheet) {
                 MedicationFormSheet(medication: nil) { name, packageSize, receivedDate, dailyDosage, isOnDemand, intakeTimes, unit in
@@ -210,9 +224,16 @@ struct IntakeTimeBadges: View {
 }
 
 struct MedicationFormSheet: View {
+    struct Prefill {
+        let name: String
+        let packageSize: Int
+        let unit: DoseUnit
+    }
+
     @Environment(\.dismiss) private var dismiss
 
     let medication: Medication?
+    var prefill: Prefill? = nil
     let onSave: (String, Int, Date, Double, Bool, IntakeTime, DoseUnit) -> Void
 
     @State private var name: String = ""
@@ -379,6 +400,10 @@ struct MedicationFormSheet: View {
                     isOnDemand = med.isOnDemand
                     selectedIntakeTimes = med.intakeTimes
                     unit = med.unit
+                } else if let prefill, name.isEmpty {
+                    name = prefill.name
+                    packageSize = prefill.packageSize > 0 ? "\(prefill.packageSize)" : ""
+                    unit = prefill.unit
                 }
             }
         }

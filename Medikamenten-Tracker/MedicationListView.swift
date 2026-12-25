@@ -3,7 +3,8 @@ import SwiftData
 
 struct MedicationListView: View {
     @Query(sort: \Medication.name) private var medications: [Medication]
-    @State private var refreshID = UUID()
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var day = Calendar.current.startOfDay(for: Date())
 
     private var sortedMedications: [Medication] {
         medications.sorted { $0.remainingDays < $1.remainingDays }
@@ -25,17 +26,26 @@ struct MedicationListView: View {
                 ScrollView {
                     LazyVStack(spacing: 12) {
                         ForEach(sortedMedications) { medication in
-                            MedicationStatusCard(medication: medication)
+                            NavigationLink(value: medication.persistentModelID) {
+                                MedicationStatusCard(medication: medication)
+                            }
+                            .buttonStyle(.plain)
                         }
                     }
                     .padding()
                 }
             }
         }
-        .id(refreshID)
-        .onAppear {
-            refreshID = UUID()
+        // Neu berechnen, sobald ein neuer Tag beginnt. Sonst bleibt die Scrollposition erhalten.
+        .id(day)
+        .onAppear(perform: updateDay)
+        .onChange(of: scenePhase) {
+            if scenePhase == .active { updateDay() }
         }
+    }
+
+    private func updateDay() {
+        day = Calendar.current.startOfDay(for: Date())
     }
 }
 
@@ -105,6 +115,15 @@ struct MedicationStatusCard: View {
 
             if medication.isOnDemand {
                 OnDemandIntakeRow(medication: medication)
+            }
+
+            if let expiry = medication.nextExpiry, medication.showsExpiryWarning {
+                Label(
+                    medication.isExpired ? "Verfallen am \(dateFormatter.string(from: expiry))" : "Verfällt am \(dateFormatter.string(from: expiry))",
+                    systemImage: "exclamationmark.triangle.fill"
+                )
+                .font(.subheadline)
+                .foregroundColor(AppTheme.warning)
             }
 
             // Fortschrittsbalken

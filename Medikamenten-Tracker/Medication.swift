@@ -100,6 +100,8 @@ final class Medication {
     var intakeTimeRawValue: Int = 0
     var bonusTablets: Int = 0
     var unitRawValue: String = DoseUnit.tablet.rawValue
+    /// Gescannte Packungen als JSON
+    var packagesRawValue: String = ""
     /// Name des zugeordneten Medikaments in Health, leer = nicht verknüpft
     var healthName: String = ""
     /// Aus Health berechnet: bei regelmäßiger Einnahme die Abweichung vom Plan, bei Bedarf die genommene Menge
@@ -109,6 +111,24 @@ final class Medication {
     var intakeTimes: IntakeTime {
         get { IntakeTime(rawValue: intakeTimeRawValue) }
         set { intakeTimeRawValue = newValue.rawValue }
+    }
+
+    var packages: [PackageRecord] {
+        get { [PackageRecord](json: packagesRawValue) }
+        set { packagesRawValue = newValue.json }
+    }
+
+    var nextExpiry: Date? { packages.nextExpiry(remaining: remainingTablets) }
+
+    /// Am Tag des Verfalldatums ist die Packung noch verwendbar.
+    var isExpired: Bool {
+        nextExpiry.map { $0 < Calendar.current.startOfDay(for: Date()) } ?? false
+    }
+
+    /// Warnt, wenn das Verfalldatum bald erreicht ist oder vor dem Aufbrauchen liegt.
+    var showsExpiryWarning: Bool {
+        guard let expiry = nextExpiry else { return false }
+        return expiry < Date().addingTimeInterval(60 * 86_400) || (!isOnDemand && expiry < depletionDate)
     }
 
     var unit: DoseUnit {

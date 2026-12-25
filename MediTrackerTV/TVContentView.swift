@@ -6,39 +6,42 @@ struct TVContentView: View {
 
     var body: some View {
         NavigationStack {
-            if medications.isEmpty {
-                VStack(spacing: 24) {
-                    Image(systemName: "pills.fill")
-                        .font(.system(size: 80))
-                        .foregroundColor(.secondary)
-                    Text("Keine Medikamente")
-                        .font(.title2)
-                        .foregroundColor(.secondary)
-                    Text("Erfasse Medikamente auf deinem iPhone oder iPad.")
-                        .font(.callout)
-                        .foregroundColor(.secondary)
-                    versionLabel
-                }
-            } else {
-                ScrollView {
-                    LazyVGrid(columns: [
-                        GridItem(.flexible(), spacing: 40),
-                        GridItem(.flexible(), spacing: 40),
-                        GridItem(.flexible(), spacing: 40)
-                    ], spacing: 40) {
-                        ForEach(sortedMedications) { med in
-                            NavigationLink(destination: TVDetailView(medication: med)) {
-                                TVMedicationCard(medication: med)
-                            }
-                            .buttonStyle(.card)
-                        }
+            Group {
+                if medications.isEmpty {
+                    VStack(spacing: 24) {
+                        Image(systemName: "pills.fill")
+                            .font(.system(size: 80))
+                            .foregroundColor(.secondary)
+                        Text("Keine Medikamente")
+                            .font(.title2)
+                            .foregroundColor(.secondary)
+                        Text("Erfasse Medikamente auf deinem iPhone oder iPad.")
+                            .font(.callout)
+                            .foregroundColor(.secondary)
+                        versionLabel
                     }
-                    .padding(60)
+                } else {
+                    ScrollView {
+                        LazyVGrid(columns: [
+                            GridItem(.flexible(), spacing: 40),
+                            GridItem(.flexible(), spacing: 40),
+                            GridItem(.flexible(), spacing: 40)
+                        ], spacing: 40) {
+                            ForEach(sortedMedications) { med in
+                                NavigationLink(value: med.persistentModelID) {
+                                    TVMedicationCard(medication: med)
+                                }
+                                .buttonStyle(.card)
+                            }
+                        }
+                        .padding(60)
 
-                    versionLabel
-                        .padding(.bottom, 40)
+                        versionLabel
+                            .padding(.bottom, 40)
+                    }
                 }
             }
+            .navigationDestination(for: PersistentIdentifier.self) { TVDetailView(id: $0) }
         }
     }
 
@@ -62,13 +65,14 @@ struct TVMedicationCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            HStack {
+            HStack(spacing: 16) {
                 Circle()
-                    .fill(statusColor)
+                    .fill(medication.statusColor)
                     .frame(width: 16, height: 16)
                 Text(medication.name)
                     .font(.headline)
                     .lineLimit(1)
+                    .minimumScaleFactor(0.7)
             }
 
             if medication.isOnDemand {
@@ -77,47 +81,29 @@ struct TVMedicationCard: View {
                     .foregroundColor(.secondary)
             } else {
                 VStack(alignment: .leading, spacing: 8) {
-                    HStack {
+                    HStack(spacing: 16) {
                         Image(systemName: "pills.fill")
                             .foregroundColor(.secondary)
                         Text("\(Int(medication.remainingTablets)) von \(medication.totalSupply)")
                             .font(.subheadline)
                     }
 
-                    HStack {
+                    HStack(spacing: 16) {
                         Image(systemName: "calendar")
                             .foregroundColor(.secondary)
-                        if medication.remainingDays <= 0 {
-                            Text("Aufgebraucht")
-                                .font(.subheadline)
-                                .foregroundColor(.red)
-                        } else {
-                            Text("Noch \(medication.remainingDays) Tage")
-                                .font(.subheadline)
-                        }
+                        Text(medication.remainingText)
+                            .font(.subheadline)
+                            .foregroundColor(medication.remainingDays <= 0 ? .red : .primary)
                     }
                 }
             }
 
             if !medication.isOnDemand {
-                ProgressView(value: progressFraction)
-                    .tint(statusColor)
+                ProgressView(value: medication.remainingFraction)
+                    .tint(medication.statusColor)
             }
         }
         .padding(24)
         .frame(minHeight: 160)
-    }
-
-    private var progressFraction: Double {
-        guard medication.totalSupply > 0 else { return 0 }
-        return min(1, max(0, medication.remainingTablets / Double(medication.totalSupply)))
-    }
-
-    private var statusColor: Color {
-        if medication.isOnDemand { return .blue }
-        let days = medication.remainingDays
-        if days < 7 { return .red }
-        if days < 14 { return .orange }
-        return .green
     }
 }

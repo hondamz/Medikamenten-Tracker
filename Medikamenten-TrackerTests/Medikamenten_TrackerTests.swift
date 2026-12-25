@@ -86,6 +86,85 @@ struct Medikamenten_TrackerTests {
         #expect(foster.remainingTablets(at: Date()) == 115)
     }
 
+    @Test func readsSecurPharmCodes() throws {
+        let gs = "\u{1D}", rs = "\u{1E}"
+        let asc = try #require(PackageCode(payload: "[)>\(rs)06\(gs)9N110375286414\(gs)1T12345ABCD\(gs)D270600\(gs)S12345ABCDEF98765\(rs)\u{04}"))
+        #expect(asc.id == "PZN:03752864")
+        #expect(asc.serial == "12345ABCDEF98765")
+        #expect(Calendar.current.isDate(try #require(asc.expiry), inSameDayAs: try date(2027, 6, 30, 12, 0)))
+
+        let gs1 = try #require(PackageCode(payload: "010415003752864\(gtinCheck("0415003752864"))17270615" + "10ABC\(gs)21SER1"))
+        #expect(gs1.id == "PZN:03752864")
+        #expect(gs1.serial == "SER1")
+        #expect(Calendar.current.isDate(try #require(gs1.expiry), inSameDayAs: try date(2027, 6, 15, 12, 0)))
+        #expect(PackageCode(payload: "[)>069N1103752864141T1D270600")?.id == "PZN:03752864")
+    }
+
+    @Test func readsBarcodesAndRejectsWrongCheckDigits() {
+        #expect(PackageCode(payload: "-11360196")?.id == "PZN:11360196")
+        #expect(PackageCode(pzn: "3752864")?.id == "PZN:03752864")
+        #expect(PackageCode(pzn: "11360197") == nil)
+        #expect(PackageCode(payload: "4006381333931")?.id == "EAN:4006381333931")
+        #expect(PackageCode(payload: "4006381333932") == nil)
+        #expect(PackageCode(payload: "https://example.com") == nil)
+    }
+
+    @Test func suggestsAmountAndNameFromPrint() {
+        #expect(PackageTextParser.amount(in: ["Allopurinol AL 300", "100 Tabletten N3"])?.count == 100)
+        #expect(PackageTextParser.amount(in: ["1 Tablette täglich", "98 Filmtabletten"])?.count == 98)
+        #expect(PackageTextParser.amount(in: ["300 mg"]) == nil)
+        let lines = [
+            PackageTextParser.Line(text: "100 Tabletten", height: 40), PackageTextParser.Line(text: "Allopurinol AL 300", height: 30),
+            PackageTextParser.Line(text: "Zum Einnehmen", height: 10)
+        ]
+        #expect(PackageTextParser.name(in: lines) == "Allopurinol AL 300")
+    }
+
+    @Test func expiryIgnoresPackagesThatAreUsedUp() throws {
+        let old = PackageRecord(code: "PZN:1", serial: "A", size: 100, expiry: try date(2027, 1, 31, 12, 0), booked: try date(2026, 6, 1, 9, 0))
+        let new = PackageRecord(code: "PZN:1", serial: "B", size: 98, expiry: try date(2029, 1, 31, 12, 0), booked: try date(2026, 12, 24, 9, 0))
+        let records = [PackageRecord](json: [old, new].json)
+        #expect(records == [old, new])
+        #expect(records.nextExpiry(remaining: 120) == old.expiry)
+        #expect(records.nextExpiry(remaining: 90) == new.expiry)
+        #expect(records.nextExpiry(remaining: 0) == nil)
+        #expect(records.lastSize(for: "PZN:1") == 98)
+        #expect(records.alreadyBooked(code: "PZN:1", serial: "A") == old)
+    }
+
+    @Test func relinkingMovesPackagesWithoutDuplicates() throws {
+        let day = try date(2026, 12, 24, 9, 0)
+        let a = PackageRecord(code: "PZN:1", serial: "A", size: 100, expiry: nil, booked: day)
+        let other = PackageRecord(code: "PZN:2", serial: "A", size: 50, expiry: nil, booked: day)
+        var wrong = [a, other]
+        var right = wrong.detach(code: "PZN:1")
+        #expect(wrong == [other])
+        #expect(right == [a])
+        let rescanned = PackageRecord(code: "PZN:1", serial: "A", size: 98, expiry: day, booked: day)
+        right.add(rescanned)
+        #expect(right == [rescanned])
+        let withoutSerial = PackageRecord(code: "PZN:1", serial: nil, size: 98, expiry: nil, booked: day)
+        right.add(withoutSerial)
+        right.add(withoutSerial)
+        #expect(right.count == 3)
+    }
+
+    @Test func findsPurposeFromPrintedIngredient() {
+        let lookup = PurposeLookup.shared
+        #expect(lookup.match(in: ["Allopurinol AL 300"])?.keywords == ["Gicht"])
+        #expect(lookup.match(in: ["Thyronajod 75", "Levothyroxin-Natrium"])?.keywords == ["Schilddrüse"])
+        #expect(lookup.match(in: ["Candesartancilexetil 32 mg"])?.keywords == ["Blutdruck"])
+        #expect(lookup.match(in: ["Foster 100/6", "Beclometasondipropionat"])?.keywords == ["Asthma"])
+        #expect(lookup.match(in: ["Citalopram 10 mg"])?.keywords == ["Depression"])
+        #expect(lookup.match(in: ["ASS 100", "Acetylsalicylsäure"])?.keywords == ["Schmerzen", "Blutverdünnung"])
+        #expect(lookup.match(in: ["100 Filmtabletten", "Zum Einnehmen", "Lactose"]) == nil)
+    }
+
+    private func gtinCheck(_ digits: String) -> Int {
+        let sum = digits.compactMap(\.wholeNumberValue).reversed().enumerated().reduce(0) { $0 + $1.element * ($1.offset % 2 == 0 ? 3 : 1) }
+        return (10 - sum % 10) % 10
+    }
+
     @Test func countsOnlyFullDaysWithoutEntry() throws {
         let now = try date(2026, 12, 24, 9, 0)
         let logged = [try date(2026, 12, 20, 8, 0), try date(2026, 12, 20, 20, 0), try date(2026, 12, 22, 8, 0)]
